@@ -11,7 +11,9 @@ import fr.ubx.poo.ugarden.go.GameObject;
 import fr.ubx.poo.ugarden.go.Movable;
 import fr.ubx.poo.ugarden.go.TakeVisitor;
 import fr.ubx.poo.ugarden.go.WalkVisitor;
+import fr.ubx.poo.ugarden.go.bonus.Apple;
 import fr.ubx.poo.ugarden.go.bonus.Key;
+import fr.ubx.poo.ugarden.go.bonus.PoisonedApple;
 import fr.ubx.poo.ugarden.go.decor.Decor;
 
 public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVisitor {
@@ -29,6 +31,17 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
 
     @Override
     public void take(Key key) {
+// TODO
+        System.out.println("I am taking the key, I should do something ...");
+
+    }
+
+    public void take(PoisonedApple poisonedApple) {
+// TODO
+        System.out.println("I am taking the key, I should do something ...");
+
+    }
+    public void take(Apple apple) {
 // TODO
         System.out.println("I am taking the key, I should do something ...");
 

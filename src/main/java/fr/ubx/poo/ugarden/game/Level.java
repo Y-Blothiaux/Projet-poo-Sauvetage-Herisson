@@ -1,9 +1,15 @@
 package fr.ubx.poo.ugarden.game;
 
+import fr.ubx.poo.ugarden.go.bonus.Apple;
 import fr.ubx.poo.ugarden.go.bonus.Key;
+import fr.ubx.poo.ugarden.go.bonus.PoisonedApple;
 import fr.ubx.poo.ugarden.go.decor.Decor;
+import fr.ubx.poo.ugarden.go.decor.Flowers;
+import fr.ubx.poo.ugarden.go.decor.Hornet_Nest;
 import fr.ubx.poo.ugarden.go.decor.Tree;
+import fr.ubx.poo.ugarden.go.decor.ground.Carrots;
 import fr.ubx.poo.ugarden.go.decor.ground.Grass;
+import fr.ubx.poo.ugarden.go.decor.ground.Land;
 import fr.ubx.poo.ugarden.launcher.MapEntity;
 import fr.ubx.poo.ugarden.launcher.MapLevel;
 
@@ -34,6 +40,28 @@ public class Level implements Map {
                         break;
                     case Tree:
                         decors.put(position, new Tree(position));
+                        break;
+                    case Flowers:
+                        decors.put(position, new Flowers(position));
+                        break;
+                    case Land:
+                        decors.put(position, new Land(position));
+                        break;
+                    case Carrots:
+                        decors.put(position, new Carrots(position));
+                        break;
+                    case Apple:
+                        Decor grass1 = new Grass(position);
+                        grass1.setBonus(new Apple(position, grass1));
+                        decors.put(position, grass1);
+                        break;
+                    case PoisonedApple:
+                        Decor grass2 = new Grass(position);
+                        grass2.setBonus(new PoisonedApple(position, grass2));
+                        decors.put(position, grass2);
+                        break;
+                    case Nest:
+                        decors.put(position, new Hornet_Nest(position));
                         break;
                     case Key: {
                         Decor grass = new Grass(position);

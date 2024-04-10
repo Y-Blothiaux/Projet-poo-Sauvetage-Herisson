@@ -5,9 +5,15 @@
 package fr.ubx.poo.ugarden.view;
 
 import fr.ubx.poo.ugarden.go.GameObject;
+import fr.ubx.poo.ugarden.go.bonus.PoisonedApple;
+import fr.ubx.poo.ugarden.go.bonus.Apple;
 import fr.ubx.poo.ugarden.go.bonus.Key;
+import fr.ubx.poo.ugarden.go.decor.Hornet_Nest;
 import fr.ubx.poo.ugarden.go.decor.Tree;
+import fr.ubx.poo.ugarden.go.decor.ground.Carrots;
+import fr.ubx.poo.ugarden.go.decor.Flowers;
 import fr.ubx.poo.ugarden.go.decor.ground.Grass;
+import fr.ubx.poo.ugarden.go.decor.ground.Land;
 import javafx.scene.layout.Pane;
 
 import static fr.ubx.poo.ugarden.view.ImageResource.*;
@@ -23,6 +29,20 @@ public final class SpriteFactory {
             return new Sprite(layer, factory.get(TREE), gameObject);
         if (gameObject instanceof Key)
             return new Sprite(layer, factory.get(KEY), gameObject);
+
+        if (gameObject instanceof PoisonedApple)
+            return new Sprite(layer, factory.get(POISONED_APPLE), gameObject);
+        if (gameObject instanceof Apple)
+            return new Sprite(layer, factory.get(APPLE), gameObject);
+        if (gameObject instanceof Land)
+            return new Sprite(layer, factory.get(LAND), gameObject);
+        if (gameObject instanceof Carrots)
+            return new Sprite(layer, factory.get(CARROTS), gameObject);
+        if (gameObject instanceof Flowers)
+            return new Sprite(layer, factory.get(FLOWERS), gameObject);
+        if (gameObject instanceof Hornet_Nest)
+            return new Sprite(layer, factory.get(NEST), gameObject);
+
         throw new RuntimeException("Unsupported sprite for decor " + gameObject);
     }
 }
