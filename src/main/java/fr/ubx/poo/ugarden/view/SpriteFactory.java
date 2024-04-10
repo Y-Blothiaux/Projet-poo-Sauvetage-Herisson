@@ -8,7 +8,7 @@ import fr.ubx.poo.ugarden.go.GameObject;
 import fr.ubx.poo.ugarden.go.bonus.PoisonedApple;
 import fr.ubx.poo.ugarden.go.bonus.Apple;
 import fr.ubx.poo.ugarden.go.bonus.Key;
-import fr.ubx.poo.ugarden.go.decor.Hornet_Nest;
+import fr.ubx.poo.ugarden.go.bonus.Hornet_Nest;
 import fr.ubx.poo.ugarden.go.decor.Tree;
 import fr.ubx.poo.ugarden.go.decor.ground.Carrots;
 import fr.ubx.poo.ugarden.go.decor.Flowers;

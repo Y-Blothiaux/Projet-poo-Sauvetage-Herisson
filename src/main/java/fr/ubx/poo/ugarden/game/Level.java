@@ -5,7 +5,7 @@ import fr.ubx.poo.ugarden.go.bonus.Key;
 import fr.ubx.poo.ugarden.go.bonus.PoisonedApple;
 import fr.ubx.poo.ugarden.go.decor.Decor;
 import fr.ubx.poo.ugarden.go.decor.Flowers;
-import fr.ubx.poo.ugarden.go.decor.Hornet_Nest;
+import fr.ubx.poo.ugarden.go.bonus.Hornet_Nest;
 import fr.ubx.poo.ugarden.go.decor.Tree;
 import fr.ubx.poo.ugarden.go.decor.ground.Carrots;
 import fr.ubx.poo.ugarden.go.decor.ground.Grass;
@@ -61,7 +61,9 @@ public class Level implements Map {
                         decors.put(position, grass2);
                         break;
                     case Nest:
-                        decors.put(position, new Hornet_Nest(position));
+                        Decor grass3 = new Grass(position);
+                        grass3.setBonus(new Hornet_Nest(position, grass3));
+                        decors.put(position, grass3);
                         break;
                     case Key: {
                         Decor grass = new Grass(position);

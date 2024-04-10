@@ -12,6 +12,7 @@ import fr.ubx.poo.ugarden.go.Movable;
 import fr.ubx.poo.ugarden.go.TakeVisitor;
 import fr.ubx.poo.ugarden.go.WalkVisitor;
 import fr.ubx.poo.ugarden.go.bonus.Apple;
+import fr.ubx.poo.ugarden.go.bonus.Hornet_Nest;
 import fr.ubx.poo.ugarden.go.bonus.Key;
 import fr.ubx.poo.ugarden.go.bonus.PoisonedApple;
 import fr.ubx.poo.ugarden.go.decor.Decor;
@@ -38,12 +39,18 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
 
     public void take(PoisonedApple poisonedApple) {
 // TODO
-        System.out.println("I am taking the key, I should do something ...");
+        System.out.println("I am taking the Bad apple , I should do something ...");
 
     }
     public void take(Apple apple) {
 // TODO
-        System.out.println("I am taking the key, I should do something ...");
+        System.out.println("I am taking the GOOD apple, I should do something ...");
+
+    }
+
+    public void take(Hornet_Nest hornetNest) {
+// TODO
+        System.out.println("I am taking the Honet nest LOL ;D , I should do something ...");
 
     }
 
