@@ -16,7 +16,7 @@ public class Main extends Application {
         GameLauncherView launcher = new GameLauncherView(stage);
         Scene scene = new Scene(launcher);
         stage.setTitle("UBGarden 2024");
-        stage.setScene(scene); // test
+        stage.setScene(scene);
         stage.sizeToScene();
         stage.show();
     }

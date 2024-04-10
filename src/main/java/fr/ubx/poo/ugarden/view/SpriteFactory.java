@@ -5,10 +5,7 @@
 package fr.ubx.poo.ugarden.view;
 
 import fr.ubx.poo.ugarden.go.GameObject;
-import fr.ubx.poo.ugarden.go.bonus.PoisonedApple;
-import fr.ubx.poo.ugarden.go.bonus.Apple;
-import fr.ubx.poo.ugarden.go.bonus.Key;
-import fr.ubx.poo.ugarden.go.bonus.Hornet_Nest;
+import fr.ubx.poo.ugarden.go.bonus.*;
 import fr.ubx.poo.ugarden.go.decor.Tree;
 import fr.ubx.poo.ugarden.go.decor.ground.Carrots;
 import fr.ubx.poo.ugarden.go.decor.Flowers;
@@ -42,6 +39,8 @@ public final class SpriteFactory {
             return new Sprite(layer, factory.get(FLOWERS), gameObject);
         if (gameObject instanceof Hornet_Nest)
             return new Sprite(layer, factory.get(NEST), gameObject);
+        if (gameObject instanceof Hedgehog)
+            return new Sprite(layer, factory.get(HEDGEHOG), gameObject);
 
         throw new RuntimeException("Unsupported sprite for decor " + gameObject);
     }

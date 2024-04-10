@@ -1,11 +1,8 @@
 package fr.ubx.poo.ugarden.game;
 
-import fr.ubx.poo.ugarden.go.bonus.Apple;
-import fr.ubx.poo.ugarden.go.bonus.Key;
-import fr.ubx.poo.ugarden.go.bonus.PoisonedApple;
+import fr.ubx.poo.ugarden.go.bonus.*;
 import fr.ubx.poo.ugarden.go.decor.Decor;
 import fr.ubx.poo.ugarden.go.decor.Flowers;
-import fr.ubx.poo.ugarden.go.bonus.Hornet_Nest;
 import fr.ubx.poo.ugarden.go.decor.Tree;
 import fr.ubx.poo.ugarden.go.decor.ground.Carrots;
 import fr.ubx.poo.ugarden.go.decor.ground.Grass;
@@ -50,21 +47,26 @@ public class Level implements Map {
                     case Carrots:
                         decors.put(position, new Carrots(position));
                         break;
-                    case Apple:
+                    case Hedgehog:{
+                        Decor grass0 = new Grass(position);
+                        grass0.setBonus(new Hedgehog(position, grass0));
+                        decors.put(position, grass0);
+                        break;}
+                    case Apple:{
                         Decor grass1 = new Grass(position);
                         grass1.setBonus(new Apple(position, grass1));
                         decors.put(position, grass1);
-                        break;
-                    case PoisonedApple:
+                        break;}
+                    case PoisonedApple:{
                         Decor grass2 = new Grass(position);
                         grass2.setBonus(new PoisonedApple(position, grass2));
                         decors.put(position, grass2);
-                        break;
-                    case Nest:
+                        break;}
+                    case Nest:{
                         Decor grass3 = new Grass(position);
                         grass3.setBonus(new Hornet_Nest(position, grass3));
                         decors.put(position, grass3);
-                        break;
+                        break;}
                     case Key: {
                         Decor grass = new Grass(position);
                         grass.setBonus(new Key(position, grass));
