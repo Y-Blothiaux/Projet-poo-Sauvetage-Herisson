@@ -4,6 +4,7 @@
 
 package fr.ubx.poo.ugarden.go.personage;
 
+import fr.ubx.poo.ugarden.engine.Timer;
 import fr.ubx.poo.ugarden.game.Direction;
 import fr.ubx.poo.ugarden.game.Game;
 import fr.ubx.poo.ugarden.game.Level;
@@ -21,12 +22,14 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     private int energy;
     private Direction direction;
     private boolean moveRequested = false;
+    private int diseaseLevel; //rajouter
 
     public Gardener(Game game, Position position) {
 
         super(game, position);
         this.direction = Direction.DOWN;
         this.energy = game.configuration().gardenerEnergy();
+        this.diseaseLevel=1;
     }
 
     @Override
@@ -37,12 +40,13 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     }
 
     public void take(PoisonedApple poisonedApple) {
-// TODO
+        this.diseaseLevel++;
         System.out.println("I am taking the Bad apple , I should do something ...");
 
     }
     public void take(Apple apple) {
-// TODO
+        this.diseaseLevel=1;
+        this.energy+=50; //energy boost = 50
         System.out.println("I am taking the GOOD apple, I should do something ...");
 
     }
@@ -97,8 +101,9 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
         // Restart the timer
         Position nextPos = direction.nextPosition(getPosition());
         Decor next = game.world().getGrid().get(nextPos);
+        System.out.println(this.diseaseLevel*game.world().getGrid().get(direction.nextPosition(this.getPosition())).energyConsumptionWalk());
+        this.energy-= this.diseaseLevel*game.world().getGrid().get(direction.nextPosition(this.getPosition())).energyConsumptionWalk();
         setPosition(nextPos);
-        this.energy--;
         if (next != null)
             next.takenBy(this);
     }
@@ -121,6 +126,10 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
 
     public Direction getDirection() {
         return direction;
+    }
+
+    public int getDiseaseLevel() {
+        return diseaseLevel;
     }
 
 

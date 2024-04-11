@@ -73,7 +73,7 @@ public class StatusBar {
 
     public void update(Game game) {
         insecticideNumber.setText("?");
-        diseaseLevel.setText("x?");
+        diseaseLevel.setText("x"+game.getGardener().getDiseaseLevel());
         keys.setText("");
         energy.setText(""+(game.getGardener().getEnergy()));
     }
