@@ -168,7 +168,7 @@
             }
             if (gardener.getEnergy() == 1000000) {
                 gameLoop.stop();
-                showMessage("Gagné ! UwU", Color.RED);
+                showMessage("Gagné !", Color.RED);
             }
 
 

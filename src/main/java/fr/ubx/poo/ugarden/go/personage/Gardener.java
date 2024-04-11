@@ -22,7 +22,9 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     private int energy;
     private Direction direction;
     private boolean moveRequested = false;
-    private int diseaseLevel; //rajouter
+    private int diseaseLevel; //rajouté
+    private int insecticideNumb; //rajouté
+    private boolean IsKey; // rajouté
 
     public Gardener(Game game, Position position) {
 
@@ -30,11 +32,12 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
         this.direction = Direction.DOWN;
         this.energy = game.configuration().gardenerEnergy();
         this.diseaseLevel=1;
+        this.insecticideNumb=0;
     }
 
     @Override
     public void take(Key key) {
-// TODO
+        this.IsKey = true;
         System.out.println("I am taking the key, I should do something ...");
 
     }
@@ -65,7 +68,7 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
 
     }
     public void take(Insecticide insecticide) {
-// TODO
+        this.insecticideNumb++;
         System.out.println("I am taking the thing , I won, ggez, nice tuto, nice bots");
 
     }
@@ -132,5 +135,11 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
         return diseaseLevel;
     }
 
+    public int getInsecticideNumb() {
+        return insecticideNumb;
+    }
 
+    public boolean getIsKey() {
+        return IsKey;
+    }
 }
