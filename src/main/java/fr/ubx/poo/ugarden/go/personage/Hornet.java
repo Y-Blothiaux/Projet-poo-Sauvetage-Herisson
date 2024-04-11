@@ -12,4 +12,8 @@ public class Hornet extends GameObject {
         super(game, position);
         this.direction = Direction.DOWN;
     }
+    public void takenBy(Gardener gardener) {
+        gardener.take(this);
+        this.remove();
+    }
 }

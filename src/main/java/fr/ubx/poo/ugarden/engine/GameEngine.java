@@ -6,8 +6,13 @@
 
     import fr.ubx.poo.ugarden.game.Direction;
     import fr.ubx.poo.ugarden.game.Game;
+    import fr.ubx.poo.ugarden.game.Position;
+    import fr.ubx.poo.ugarden.go.bonus.Bonus;
+    import fr.ubx.poo.ugarden.go.bonus.Hedgehog;
+    import fr.ubx.poo.ugarden.go.decor.Decor;
     import fr.ubx.poo.ugarden.go.personage.Gardener;
     import fr.ubx.poo.ugarden.go.personage.Hornet;
+    import fr.ubx.poo.ugarden.launcher.MapLevel;
     import fr.ubx.poo.ugarden.view.*;
     import javafx.animation.AnimationTimer;
     import javafx.application.Platform;
@@ -161,6 +166,12 @@
                 gameLoop.stop();
                 showMessage("Perdu!", Color.RED);
             }
+            if (gardener.getEnergy() == 1000000) {
+                gameLoop.stop();
+                showMessage("Gagné ! UwU", Color.RED);
+            }
+
+
         }
 
         public void cleanupSprites() {

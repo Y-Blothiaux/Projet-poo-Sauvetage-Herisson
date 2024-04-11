@@ -54,11 +54,22 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     }
 
     public void take(Hedgehog hedgehog) {
+        int tmp = this.energy;
+        this.energy += 1000000;
+        this.energy -= tmp;
+        System.out.println("I am taking the thing , I won, ggez, nice tuto, nice bots");
+
+    }
+    public void take(Insecticide insecticide) {
 // TODO
         System.out.println("I am taking the thing , I won, ggez, nice tuto, nice bots");
 
     }
 
+    public void take(Hornet hornet) {
+        this.energy-=20;
+        System.out.println("I am taking the Hornet");
+    }
     public int getEnergy() {
         return this.energy;
     }

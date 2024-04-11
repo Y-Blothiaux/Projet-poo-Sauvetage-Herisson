@@ -46,8 +46,7 @@ public abstract class GameObject {
         return deleted;
     }
 
-    public void update(long now) {
-    }
+    public void update(long now) { }
 
     public void remove() {
         deleted = true;
