@@ -5,6 +5,7 @@
 package fr.ubx.poo.ugarden.engine;
 
 import fr.ubx.poo.ugarden.game.Game;
+import fr.ubx.poo.ugarden.go.personage.Gardener;
 import fr.ubx.poo.ugarden.view.ImageResource;
 import fr.ubx.poo.ugarden.view.ImageResourceFactory;
 import javafx.scene.Group;
@@ -74,7 +75,7 @@ public class StatusBar {
         insecticideNumber.setText("?");
         diseaseLevel.setText("x?");
         keys.setText("");
-        energy.setText("");
+        energy.setText(""+(game.getGardener().getEnergy()));
     }
 
 }

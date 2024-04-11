@@ -6,6 +6,7 @@ package fr.ubx.poo.ugarden.go.personage;
 
 import fr.ubx.poo.ugarden.game.Direction;
 import fr.ubx.poo.ugarden.game.Game;
+import fr.ubx.poo.ugarden.game.Level;
 import fr.ubx.poo.ugarden.game.Position;
 import fr.ubx.poo.ugarden.go.GameObject;
 import fr.ubx.poo.ugarden.go.Movable;
@@ -13,10 +14,11 @@ import fr.ubx.poo.ugarden.go.TakeVisitor;
 import fr.ubx.poo.ugarden.go.WalkVisitor;
 import fr.ubx.poo.ugarden.go.bonus.*;
 import fr.ubx.poo.ugarden.go.decor.Decor;
+import fr.ubx.poo.ugarden.launcher.MapLevel;
 
 public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVisitor {
 
-    private final int energy;
+    private int energy;
     private Direction direction;
     private boolean moveRequested = false;
 
@@ -47,13 +49,13 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
 
     public void take(Hornet_Nest hornetNest) {
 // TODO
-        System.out.println("I am taking the Honet nest LOL ;D , I should do something ...");
+        System.out.println("I am taking the Hornet nest LOL ;D , I should do something ...");
 
     }
 
     public void take(Hedgehog hedgehog) {
 // TODO
-        System.out.println("I am taking the thing , I won, ggez");
+        System.out.println("I am taking the thing , I won, ggez, nice tuto, nice bots");
 
     }
 
@@ -72,8 +74,11 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
 
     @Override
     public final boolean canMove(Direction direction) {
-        // TO UPDATE
-        return true;
+        Position pos = direction.nextPosition(this.getPosition());
+        if(game.world().getGrid().get(pos)!=(null)) {
+            return game.world().getGrid().get(pos).walkableBy(this);
+        }
+        return false;
     }
 
     @Override
@@ -82,6 +87,7 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
         Position nextPos = direction.nextPosition(getPosition());
         Decor next = game.world().getGrid().get(nextPos);
         setPosition(nextPos);
+        this.energy--;
         if (next != null)
             next.takenBy(this);
     }
