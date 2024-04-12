@@ -16,6 +16,7 @@ import fr.ubx.poo.ugarden.go.WalkVisitor;
 import fr.ubx.poo.ugarden.go.bonus.*;
 import fr.ubx.poo.ugarden.go.decor.Decor;
 import fr.ubx.poo.ugarden.launcher.MapLevel;
+import javafx.beans.property.Property;
 
 public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVisitor {
 
@@ -26,6 +27,8 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     private int insecticideNumb; //rajouté
     private boolean IsKey; // rajouté
     private Timer gardenerTimer; //rajouté
+
+    private Timer regen; //rajouté
 
     public Gardener(Game game, Position position) {
 
@@ -52,7 +55,9 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     }
     public void take(Apple apple) {
         this.diseaseLevel=1;
-        this.energy+=50; //energy boost = 50
+        if (this.energy <= game.configuration().energyBoost()) {
+            this.energy += game.configuration().energyBoost(); //energy boost = 50
+        } else { this.energy = 100; }
         this.gardenerTimer = null;
         System.out.println("I am taking the GOOD apple, I should do something ...");
 
@@ -105,7 +110,8 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
 
     @Override
     public void doMove(Direction direction) {
-        // Restart the timer
+        this.regen = new Timer(3);
+        this.regen.start();
         Position nextPos = direction.nextPosition(getPosition());
         Decor next = game.world().getGrid().get(nextPos);
         System.out.println(this.diseaseLevel*game.world().getGrid().get(direction.nextPosition(this.getPosition())).energyConsumptionWalk());
@@ -128,6 +134,14 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
                 diseaseLevel=1;
             }
         }
+        if(regen != null){
+            regen.update(now);
+            if(!regen.isRunning()){
+                regen.start();
+                this.energy+=2;
+            }
+        }
+
         moveRequested = false;
     }
 
