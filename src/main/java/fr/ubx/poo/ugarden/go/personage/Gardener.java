@@ -25,6 +25,7 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     private int diseaseLevel; //rajouté
     private int insecticideNumb; //rajouté
     private boolean IsKey; // rajouté
+    private Timer gardenerTimer; //rajouté
 
     public Gardener(Game game, Position position) {
 
@@ -44,12 +45,15 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
 
     public void take(PoisonedApple poisonedApple) {
         this.diseaseLevel++;
+        this.gardenerTimer = new Timer(10);
+        this.gardenerTimer.start();
         System.out.println("I am taking the Bad apple , I should do something ...");
 
     }
     public void take(Apple apple) {
         this.diseaseLevel=1;
         this.energy+=50; //energy boost = 50
+        this.gardenerTimer = null;
         System.out.println("I am taking the GOOD apple, I should do something ...");
 
     }
@@ -115,6 +119,13 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
         if (moveRequested) {
             if (canMove(direction)) {
                 doMove(direction);
+            }
+        }
+        if(gardenerTimer != null){
+            gardenerTimer.update(now);
+            if(!gardenerTimer.isRunning()){
+                gardenerTimer=null;
+                diseaseLevel=1;
             }
         }
         moveRequested = false;
