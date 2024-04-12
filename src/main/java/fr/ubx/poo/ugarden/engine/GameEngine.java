@@ -9,6 +9,7 @@
     import fr.ubx.poo.ugarden.game.Position;
     import fr.ubx.poo.ugarden.go.bonus.Bonus;
     import fr.ubx.poo.ugarden.go.bonus.Hedgehog;
+    import fr.ubx.poo.ugarden.go.bonus.Hornet_Nest;
     import fr.ubx.poo.ugarden.go.decor.Decor;
     import fr.ubx.poo.ugarden.go.personage.Gardener;
     import fr.ubx.poo.ugarden.go.personage.Hornet;
@@ -157,10 +158,14 @@
             }.start();
         }
 
+
+
         private void update(long now) {
             game.world().getGrid().values().forEach(decor -> decor.update(now));
 
             gardener.update(now);
+            game.updateNest(now);
+
 
             if (gardener.getEnergy() < 0) {
                 gameLoop.stop();

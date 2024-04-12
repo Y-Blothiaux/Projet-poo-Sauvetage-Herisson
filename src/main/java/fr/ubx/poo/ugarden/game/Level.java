@@ -48,29 +48,29 @@ public class Level implements Map {
                         decors.put(position, new Carrots(position));
                         break;
                     case Hedgehog:{
-                        Decor grass0 = new Grass(position);
-                        grass0.setBonus(new Hedgehog(position, grass0));
-                        decors.put(position, grass0);
+                        Decor hedgehog = new Grass(position);
+                        hedgehog.setBonus(new Hedgehog(position, hedgehog));
+                        decors.put(position, hedgehog);
                         break;}
                     case Apple:{
-                        Decor grass1 = new Grass(position);
-                        grass1.setBonus(new Apple(position, grass1));
-                        decors.put(position, grass1);
+                        Decor apple = new Grass(position);
+                        apple.setBonus(new Apple(position, apple));
+                        decors.put(position, apple);
                         break;}
                     case PoisonedApple:{
-                        Decor grass2 = new Grass(position);
-                        grass2.setBonus(new PoisonedApple(position, grass2));
-                        decors.put(position, grass2);
+                        Decor poison = new Grass(position);
+                        poison.setBonus(new PoisonedApple(position, poison));
+                        decors.put(position, poison);
                         break;}
                     case Nest:{
-                        Decor grass3 = new Grass(position);
-                        grass3.setBonus(new Hornet_Nest(position, grass3));
-                        decors.put(position, grass3);
+                        Decor nest = new Grass(position);
+                        nest.setBonus(new Hornet_Nest(position, nest));
+                        decors.put(position, nest);
                         break;}
                     case Key: {
-                        Decor grass = new Grass(position);
-                        grass.setBonus(new Key(position, grass));
-                        decors.put(position, grass);
+                        Decor key = new Grass(position);
+                        key.setBonus(new Key(position, key));
+                        decors.put(position, key);
                         break;
                     }
                     default:
