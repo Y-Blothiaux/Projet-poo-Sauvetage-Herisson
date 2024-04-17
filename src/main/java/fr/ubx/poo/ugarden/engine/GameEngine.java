@@ -6,7 +6,10 @@
 
     import fr.ubx.poo.ugarden.game.Direction;
     import fr.ubx.poo.ugarden.game.Game;
+    import fr.ubx.poo.ugarden.go.decor.Door;
     import fr.ubx.poo.ugarden.go.personage.Gardener;
+    import fr.ubx.poo.ugarden.launcher.MapLevel;
+    import fr.ubx.poo.ugarden.launcher.MapLevel2;
     import fr.ubx.poo.ugarden.view.*;
     import javafx.animation.AnimationTimer;
     import javafx.application.Platform;
@@ -122,8 +125,10 @@
                 // change the current level
                 // Find the position of the door to reach
                 // Set the position of the gardener
-                // stage.close();
-                // initialize();
+
+                MapLevel mapLevel = new MapLevel2();
+                stage.close();
+                initialize();
             }
         }
 
@@ -183,6 +188,7 @@
                 gameLoop.stop();
                 showMessage("Gagné !", Color.RED);
             }
+            if ()
 
 
         }

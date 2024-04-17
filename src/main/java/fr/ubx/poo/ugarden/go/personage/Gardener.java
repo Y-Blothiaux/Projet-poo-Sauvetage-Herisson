@@ -68,7 +68,7 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
 
     public void take(Open_Door openDoor) {
 // TODO
-        System.out.println("I am taking the Hornet nest LOL ;D , I should do something ...");
+        System.out.println("Inchalla je vais dans le lvl 2");
     }
 
     public void take(Hedgehog hedgehog) {

@@ -13,6 +13,5 @@ public class Open_Door extends Bonus {
     @Override
     public void takenBy(Gardener gardener) {
         gardener.take(this);
-        this.remove();
     }
 }

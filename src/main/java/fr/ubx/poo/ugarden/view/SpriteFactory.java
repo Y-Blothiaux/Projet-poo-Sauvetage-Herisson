@@ -6,6 +6,7 @@ package fr.ubx.poo.ugarden.view;
 
 import fr.ubx.poo.ugarden.go.GameObject;
 import fr.ubx.poo.ugarden.go.bonus.*;
+import fr.ubx.poo.ugarden.go.decor.Door;
 import fr.ubx.poo.ugarden.go.decor.Tree;
 import fr.ubx.poo.ugarden.go.decor.ground.Carrots;
 import fr.ubx.poo.ugarden.go.decor.Flowers;

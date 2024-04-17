@@ -12,7 +12,7 @@ public class MapLevel {
 
 
     private Position gardenerPosition = null;
-
+    private Position doorPosition = null;
     public MapLevel(int width, int height) {
         this.width = width;
         this.height = height;
