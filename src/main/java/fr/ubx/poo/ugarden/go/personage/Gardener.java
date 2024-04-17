@@ -149,10 +149,7 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     }
 
     public void hurt(int damage) {
-    }
-
-    public void hurt() {
-        hurt(1);
+        energy-=damage;
     }
 
     public Direction getDirection() {

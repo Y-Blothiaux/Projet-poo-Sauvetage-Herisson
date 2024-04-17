@@ -44,7 +44,6 @@ public class Hornet extends GameObject implements FlyVisitor, Movable {
 
     public void RandomDirection(){
         this.direction=direction.random();
-        System.out.println(direction);
         if (!canMove(direction)) {
             RandomDirection();
         }
