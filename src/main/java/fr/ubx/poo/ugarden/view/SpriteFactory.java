@@ -48,6 +48,13 @@ public final class SpriteFactory {
         if (gameObject instanceof Hedgehog)
             return new Sprite(layer, factory.get(HEDGEHOG), gameObject);
 
+
+        if (gameObject instanceof Door)
+            return new Sprite(layer, factory.get(DOOR_CLOSED), gameObject);
+        if (gameObject instanceof Open_Door)
+            return new Sprite(layer, factory.get(DOOR_OPENED), gameObject);
+
+
         throw new RuntimeException("Unsupported sprite for decor " + gameObject);
     }
 }

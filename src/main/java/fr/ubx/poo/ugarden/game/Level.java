@@ -47,6 +47,14 @@ public class Level implements Map {
                     case Carrots:
                         decors.put(position, new Carrots(position));
                         break;
+                    case DoorNextClosed:
+                        decors.put(position, new Door(position));
+                        break;
+                    case DoorNextOpened:{
+                        Decor door = new Grass(position);
+                        door.setBonus(new Open_Door(position, door));
+                        decors.put(position, door);
+                        break;}
                     case Hedgehog:{
                         Decor hedgehog = new Grass(position);
                         hedgehog.setBonus(new Hedgehog(position, hedgehog));

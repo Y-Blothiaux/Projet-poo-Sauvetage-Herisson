@@ -47,5 +47,17 @@ public class MapLevel {
                 }
         return gardenerPosition;
     }
+    public Position getDoorPosition() {
+        for (int i = 0; i < width; i++)
+            for (int j = 0; j < height; j++)
+                if (grid[j][i] == DoorNextOpened) {
+                    if (doorPosition != null)
+                        throw new RuntimeException("Multiple definition of gardener");
+                    set(i, j, Grass);
+                    // Gardener can be only on level 1
+                    doorPosition = new Position(1, i, j);
+                }
+        return doorPosition;
+    }
 
 }
