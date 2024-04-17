@@ -111,7 +111,6 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
         this.regen.start();
         Position nextPos = direction.nextPosition(getPosition());
         Decor next = game.world().getGrid().get(nextPos);
-        System.out.println(this.diseaseLevel*game.world().getGrid().get(direction.nextPosition(this.getPosition())).energyConsumptionWalk());
         this.energy-= this.diseaseLevel*game.world().getGrid().get(direction.nextPosition(this.getPosition())).energyConsumptionWalk();
         setPosition(nextPos);
         if (next != null)

@@ -1,13 +1,15 @@
 package fr.ubx.poo.ugarden.go.decor;
 
 import fr.ubx.poo.ugarden.game.Position;
+import fr.ubx.poo.ugarden.go.Flyable;
 import fr.ubx.poo.ugarden.go.GameObject;
 import fr.ubx.poo.ugarden.go.Takeable;
 import fr.ubx.poo.ugarden.go.Walkable;
 import fr.ubx.poo.ugarden.go.bonus.Bonus;
 import fr.ubx.poo.ugarden.go.personage.Gardener;
+import fr.ubx.poo.ugarden.go.personage.Hornet;
 
-public abstract class Decor extends GameObject implements Walkable, Takeable {
+public abstract class Decor extends GameObject implements Walkable, Takeable, Flyable {
 
     private Bonus bonus;
 
@@ -39,4 +41,7 @@ public abstract class Decor extends GameObject implements Walkable, Takeable {
         if (bonus != null) bonus.update(now);
     }
 
+    public boolean flyableby(Hornet hornet) {
+        return hornet.canFlyOn(this);
+    }
 }

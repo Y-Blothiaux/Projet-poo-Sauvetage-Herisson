@@ -105,6 +105,9 @@
 
                     //Hornets
                     spawning();
+                    for (int i = 0; i <= game.getHornets().size()-1; i++) {
+                        game.getHornets().get(i).update(now);
+                    }
 
                     statusBar.update(game);
                 }
