@@ -6,14 +6,7 @@
 
     import fr.ubx.poo.ugarden.game.Direction;
     import fr.ubx.poo.ugarden.game.Game;
-    import fr.ubx.poo.ugarden.game.Position;
-    import fr.ubx.poo.ugarden.go.bonus.Bonus;
-    import fr.ubx.poo.ugarden.go.bonus.Hedgehog;
-    import fr.ubx.poo.ugarden.go.bonus.Hornet_Nest;
-    import fr.ubx.poo.ugarden.go.decor.Decor;
     import fr.ubx.poo.ugarden.go.personage.Gardener;
-    import fr.ubx.poo.ugarden.go.personage.Hornet;
-    import fr.ubx.poo.ugarden.launcher.MapLevel;
     import fr.ubx.poo.ugarden.view.*;
     import javafx.animation.AnimationTimer;
     import javafx.application.Platform;
@@ -35,7 +28,7 @@
         private static AnimationTimer gameLoop;
         private final Game game;
         private final Gardener gardener;
-        private final List<Sprite> sprites = new LinkedList<>();
+        private List<Sprite> sprites = new LinkedList<>();
         private final Set<Sprite> cleanUpSprites = new HashSet<>();
         private final Stage stage;
         private final Pane layer = new Pane();
@@ -49,6 +42,14 @@
             initialize();
             buildAndSetGameLoop();
         }
+
+        public void spawning() {
+            if (game.isNewhornet()) {
+                sprites.add(new SpriteHornet(this.layer, game.getHornets().get(game.getHornets().size() - 1)));
+                game.setNewhornet(false);
+            }
+        }
+
 
         private void initialize() {
             Group root = new Group();
@@ -101,6 +102,10 @@
                     // Graphic update
                     cleanupSprites();
                     render();
+
+                    //Hornets
+                    spawning();
+
                     statusBar.update(game);
                 }
             };

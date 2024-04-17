@@ -7,7 +7,6 @@ package fr.ubx.poo.ugarden.go.personage;
 import fr.ubx.poo.ugarden.engine.Timer;
 import fr.ubx.poo.ugarden.game.Direction;
 import fr.ubx.poo.ugarden.game.Game;
-import fr.ubx.poo.ugarden.game.Level;
 import fr.ubx.poo.ugarden.game.Position;
 import fr.ubx.poo.ugarden.go.GameObject;
 import fr.ubx.poo.ugarden.go.Movable;
@@ -15,8 +14,6 @@ import fr.ubx.poo.ugarden.go.TakeVisitor;
 import fr.ubx.poo.ugarden.go.WalkVisitor;
 import fr.ubx.poo.ugarden.go.bonus.*;
 import fr.ubx.poo.ugarden.go.decor.Decor;
-import fr.ubx.poo.ugarden.launcher.MapLevel;
-import javafx.beans.property.Property;
 
 public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVisitor {
 

@@ -1,8 +1,12 @@
 package fr.ubx.poo.ugarden.game;
 
+import fr.ubx.poo.ugarden.engine.GameEngine;
 import fr.ubx.poo.ugarden.engine.Timer;
-import fr.ubx.poo.ugarden.go.decor.Decor;
 import fr.ubx.poo.ugarden.go.personage.Gardener;
+import fr.ubx.poo.ugarden.go.personage.Hornet;
+
+import java.util.LinkedList;
+import java.util.List;
 
 
 public class Game {
@@ -13,6 +17,9 @@ public class Game {
     private boolean switchLevelRequested = false;
     private int switchLevel;
     private Timer nest;
+    private List<Hornet> Hornets = new LinkedList<>();
+    private boolean newhornet;
+    private Position NestPos;
 
     public Game(World world, Configuration configuration, Position gardenerPosition) {
         this.configuration = configuration;
@@ -24,8 +31,25 @@ public class Game {
 
     public void spawnFrelon(){
         System.out.println("Frelon spawning");
+        Hornets.add(new Hornet(this,NestPos));
+        newhornet=true;
     };
 
+    public boolean isNewhornet() {
+        return newhornet;
+    }
+
+    public void setNewhornet(boolean newhornet) {
+        this.newhornet = newhornet;
+    }
+
+    public void setNestPos(Position nestPos) {
+        NestPos = nestPos;
+    }
+
+    public List<Hornet> getHornets() {
+        return Hornets;
+    }
 
     public void updateNest(long now){
         nest.update(now);

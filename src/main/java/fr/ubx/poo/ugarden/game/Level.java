@@ -65,6 +65,7 @@ public class Level implements Map {
                     case Nest:{
                         Decor nest = new Grass(position);
                         nest.setBonus(new Hornet_Nest(position, nest));
+                        game.setNestPos(position);
                         decors.put(position, nest);
                         break;}
                     case Key: {

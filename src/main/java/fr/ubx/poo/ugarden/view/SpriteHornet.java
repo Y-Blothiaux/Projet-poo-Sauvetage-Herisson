@@ -1,7 +1,6 @@
 package fr.ubx.poo.ugarden.view;
 
 import fr.ubx.poo.ugarden.game.Direction;
-import fr.ubx.poo.ugarden.go.personage.Gardener;
 import fr.ubx.poo.ugarden.go.personage.Hornet;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
@@ -19,13 +18,13 @@ public class SpriteHornet extends Sprite {
 
     @Override
     public void updateImage() {
-        Gardener gardener = (Gardener) getGameObject();
-        Image image = getImage(gardener.getDirection());
+        Hornet hornet = (Hornet) getGameObject();
+        Image image = getImage(hornet.getDirection());
         setImage(image);
     }
 
     public Image getImage(Direction direction) {
-        return ImageResourceFactory.getInstance().getGardener(direction);
+        return ImageResourceFactory.getInstance().getHornet(direction);
     }
 }
 
