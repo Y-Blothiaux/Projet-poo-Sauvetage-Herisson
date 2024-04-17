@@ -1,8 +1,6 @@
 package fr.ubx.poo.ugarden.go;
 
-import fr.ubx.poo.ugarden.go.decor.Decor;
-import fr.ubx.poo.ugarden.go.decor.Flowers;
-import fr.ubx.poo.ugarden.go.decor.Tree;
+import fr.ubx.poo.ugarden.go.decor.*;
 
 import java.util.concurrent.Flow;
 
@@ -15,6 +13,12 @@ public interface WalkVisitor {
     }
     default boolean canWalkOn(Flowers flowers) {
         return false;
+    }
+    default boolean canWalkOn(Door door) {
+        return false;
+    }
+    default boolean canWalkOn(OpenDoor door) {
+        return true;
     }
 
     // TODO

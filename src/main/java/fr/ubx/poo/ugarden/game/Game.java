@@ -13,6 +13,7 @@ public class Game {
 
     private final Configuration configuration;
     private final World world;
+    private Position door_pos;
     private final Gardener gardener;
     private boolean switchLevelRequested = false;
     private int switchLevel;
@@ -61,6 +62,13 @@ public class Game {
 
     }
 
+    public Position getDoor_pos() {
+        return door_pos;
+    }
+
+    public void setDoor_pos(Position door_pos) {
+        this.door_pos = door_pos;
+    }
 
     public Configuration configuration() {
         return configuration;

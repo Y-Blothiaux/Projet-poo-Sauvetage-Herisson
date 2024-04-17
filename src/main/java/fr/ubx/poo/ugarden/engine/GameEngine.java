@@ -6,7 +6,7 @@
 
     import fr.ubx.poo.ugarden.game.Direction;
     import fr.ubx.poo.ugarden.game.Game;
-    import fr.ubx.poo.ugarden.go.decor.Door;
+    import fr.ubx.poo.ugarden.go.decor.OpenDoor;
     import fr.ubx.poo.ugarden.go.personage.Gardener;
     import fr.ubx.poo.ugarden.launcher.MapLevel;
     import fr.ubx.poo.ugarden.launcher.MapLevel2;
@@ -184,17 +184,18 @@
             gardener.update(now);
             game.updateNest(now);
 
-
             if (gardener.getEnergy() < 0) {
                 gameLoop.stop();
                 showMessage("Perdu!", Color.RED);
             }
-            if (gardener.getEnergy() == 1000000) {
+            if (gardener.isWon()==true) {
                 gameLoop.stop();
                 showMessage("Gagné !", Color.RED);
             }
-            if ()
-
+            if (gardener.getIsKey()){
+                game.world().getGrid().remove(game.getDoor_pos());
+                game.world().getGrid().set(game.getDoor_pos(), new OpenDoor(game.getDoor_pos()));
+            }
 
         }
 

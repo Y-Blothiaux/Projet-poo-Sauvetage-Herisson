@@ -43,13 +43,15 @@ public class GameLauncher {
 
     public Game load() {
         Properties emptyConfig = new Properties();
-        MapLevel mapLevel = new MapLevel2();
+        MapLevel mapLevel = new MapLevelDefault();
         Position gardenerPosition = mapLevel.getGardenerPosition();
+        Position door_pos = mapLevel.getDoorPosition();
         if (gardenerPosition == null)
             throw new RuntimeException("Gardener not found");
         Configuration configuration = getConfiguration(emptyConfig);
         World world = new World(1);
         Game game = new Game(world, configuration, gardenerPosition);
+        game.setDoor_pos(door_pos);
         Map level = new Level(game, 1, mapLevel);
         world.put(1, level);
         return game;
@@ -62,10 +64,10 @@ public class GameLauncher {
         if (gardenerPosition == null)
             throw new RuntimeException("Gardener not found");
         Configuration configuration = getConfiguration(emptyConfig);
-        World world = new World(1);
+        World world = new World(2);
         Game game = new Game(world, configuration, gardenerPosition);
-        Map level = new Level(game, 1, mapLevel);
-        world.put(1, level);
+        Map level = new Level(game, 2, mapLevel);
+        world.put(2, level);
         return game;
     }
 

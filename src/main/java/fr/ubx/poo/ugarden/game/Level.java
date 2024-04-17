@@ -1,10 +1,7 @@
 package fr.ubx.poo.ugarden.game;
 
 import fr.ubx.poo.ugarden.go.bonus.*;
-import fr.ubx.poo.ugarden.go.decor.Decor;
-import fr.ubx.poo.ugarden.go.decor.Door;
-import fr.ubx.poo.ugarden.go.decor.Flowers;
-import fr.ubx.poo.ugarden.go.decor.Tree;
+import fr.ubx.poo.ugarden.go.decor.*;
 import fr.ubx.poo.ugarden.go.decor.ground.Carrots;
 import fr.ubx.poo.ugarden.go.decor.ground.Grass;
 import fr.ubx.poo.ugarden.go.decor.ground.Land;
@@ -51,11 +48,9 @@ public class Level implements Map {
                     case DoorNextClosed:
                         decors.put(position, new Door(position));
                         break;
-                    case DoorNextOpened:{
-                        Decor door = new Grass(position);
-                        door.setBonus(new Open_Door(position, door));
-                        decors.put(position, door);
-                        break;}
+                    case DoorNextOpened:
+                        decors.put(position, new OpenDoor(position));
+                        break;
                     case Hedgehog:{
                         Decor hedgehog = new Grass(position);
                         hedgehog.setBonus(new Hedgehog(position, hedgehog));

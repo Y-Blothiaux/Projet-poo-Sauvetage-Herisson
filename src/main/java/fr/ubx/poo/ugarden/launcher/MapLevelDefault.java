@@ -13,7 +13,7 @@ public class MapLevelDefault extends MapLevel {
             {Grass, Grass, Grass, Grass, Grass, Land, Land, Land, Carrots, Nest, Carrots, Carrots, Grass, Tree, Flowers, Carrots, Carrots, Flowers},
             {PoisonedApple, Tree, Grass, Tree, Grass, Grass, Flowers, Flowers, Carrots, Carrots, Carrots, Carrots, Grass, Tree, Flowers, Carrots, Grass, Flowers},
             {Grass, Tree, Tree, Tree, PoisonedApple, Flowers, Grass, Grass, Carrots, Carrots, Carrots, Carrots, Grass, Grass, Flowers, Flowers, Flowers, Flowers},
-            {Grass, Grass, Grass, PoisonedApple, Grass, Grass, Grass, Grass, Carrots, Carrots, Carrots, Carrots, Grass, Grass, Grass, Grass, Hedgehog, Grass},
+            {Grass, Grass, Grass, PoisonedApple, Grass, Grass, Grass, Grass, Carrots, Carrots, Carrots, Carrots, Grass, DoorNextClosed, Grass, Grass, Hedgehog, Grass},
             {Grass, Tree, Grass, Tree, Grass, Grass, Grass, Grass, Grass, Grass, Grass, Grass, Grass, Grass, Grass, Grass, Grass, Grass}
     };
 

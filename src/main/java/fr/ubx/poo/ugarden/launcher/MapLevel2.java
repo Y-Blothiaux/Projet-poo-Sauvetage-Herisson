@@ -7,7 +7,7 @@ public class MapLevel2 extends MapLevel {
     private final static int width = 13;
     private final static int height = 12;
     private final MapEntity[][] level2 = {
-            {Grass, Tree, Tree, Grass, PoisonedApple, Land, Land, Land, Grass, Tree, DoorNextOpened, Grass, Nest},
+            {Grass, Tree, Tree, Grass, PoisonedApple, Land, Land, Land, Grass, Tree, DoorNextClosed, Grass, Nest},
             {Land, Tree, Tree, Grass, Tree, Tree, Tree, Tree, Grass, Tree, Apple, Grass, Grass,},
             {Land, Tree, Tree, Grass, Tree, Tree, Tree, Carrots, Carrots, Grass, Grass, Grass, Grass},
             {Land, Tree, Tree, Grass, Tree, Tree, Tree, Carrots, Carrots, Carrots, Carrots, Carrots, Carrots,},

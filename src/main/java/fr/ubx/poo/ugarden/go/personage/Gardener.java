@@ -24,6 +24,7 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     private int insecticideNumb; //rajouté
     private boolean IsKey; // rajouté
     private Timer gardenerTimer; //rajouté
+    private boolean IsWon=false;
 
     private Timer regen; //rajouté
 
@@ -66,15 +67,10 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
 
     }
 
-    public void take(Open_Door openDoor) {
-// TODO
-        System.out.println("Inchalla je vais dans le lvl 2");
-    }
+
 
     public void take(Hedgehog hedgehog) {
-        int tmp = this.energy;
-        this.energy += 1000000;
-        this.energy -= tmp;
+        this.IsWon=true;
         System.out.println("I am taking the thing , I won, ggez, nice tuto, nice bots");
 
     }
@@ -120,6 +116,10 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
         setPosition(nextPos);
         if (next != null)
             next.takenBy(this);
+    }
+
+    public boolean isWon() {
+        return IsWon;
     }
 
     public void update(long now) {

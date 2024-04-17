@@ -5,11 +5,9 @@ import fr.ubx.poo.ugarden.go.personage.Gardener;
 import fr.ubx.poo.ugarden.go.personage.Hornet;
 
 public class Door extends Decor{
-    private boolean IsOpen = false ;
     public Door(Position position) {
         super(position);
     }
-
 
 
     @Override
