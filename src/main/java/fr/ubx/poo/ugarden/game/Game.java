@@ -99,4 +99,6 @@ public class Game {
         switchLevelRequested = false;
     }
 
+    public boolean comparePos() {return this.world.getGrid().get(gardener.getPosition()).OnDoor();}
+
 }

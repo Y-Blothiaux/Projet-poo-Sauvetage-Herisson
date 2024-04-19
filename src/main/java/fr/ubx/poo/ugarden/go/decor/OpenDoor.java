@@ -27,4 +27,8 @@ public class OpenDoor extends Decor{
         return hornet.canFlyOn(this);
     }
 
+    @Override
+    public boolean OnDoor(){return true;
+    }
+
 }

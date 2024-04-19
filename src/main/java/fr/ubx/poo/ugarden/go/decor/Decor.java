@@ -44,4 +44,6 @@ public abstract class Decor extends GameObject implements Walkable, Takeable, Fl
     public boolean flyableby(Hornet hornet) {
         return hornet.canFlyOn(this);
     }
+    public boolean OnDoor(){return false;
+    }
 }

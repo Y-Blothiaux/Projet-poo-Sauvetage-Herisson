@@ -7,6 +7,7 @@ package fr.ubx.poo.ugarden.go.personage;
 import fr.ubx.poo.ugarden.engine.Timer;
 import fr.ubx.poo.ugarden.game.Direction;
 import fr.ubx.poo.ugarden.game.Game;
+import fr.ubx.poo.ugarden.game.Level;
 import fr.ubx.poo.ugarden.game.Position;
 import fr.ubx.poo.ugarden.go.GameObject;
 import fr.ubx.poo.ugarden.go.Movable;
@@ -14,6 +15,10 @@ import fr.ubx.poo.ugarden.go.TakeVisitor;
 import fr.ubx.poo.ugarden.go.WalkVisitor;
 import fr.ubx.poo.ugarden.go.bonus.*;
 import fr.ubx.poo.ugarden.go.decor.Decor;
+import fr.ubx.poo.ugarden.go.decor.OpenDoor;
+import fr.ubx.poo.ugarden.go.decor.ground.Grass;
+import fr.ubx.poo.ugarden.launcher.MapEntity;
+import fr.ubx.poo.ugarden.launcher.MapLevel;
 
 public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVisitor {
 
@@ -101,6 +106,7 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     public final boolean canMove(Direction direction) {
         Position pos = direction.nextPosition(this.getPosition());
         if(game.world().getGrid().get(pos)!=(null)) {
+            System.out.println(new OpenDoor(pos));
             return game.world().getGrid().get(pos).walkableBy(this);
         }
         return false;
@@ -167,4 +173,5 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     public boolean getIsKey() {
         return IsKey;
     }
+
 }

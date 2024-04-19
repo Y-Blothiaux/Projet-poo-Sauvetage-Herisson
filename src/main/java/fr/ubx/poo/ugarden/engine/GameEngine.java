@@ -188,13 +188,17 @@
                 gameLoop.stop();
                 showMessage("Perdu!", Color.RED);
             }
-            if (gardener.isWon()==true) {
+            if (gardener.isWon()) {
                 gameLoop.stop();
                 showMessage("Gagné !", Color.RED);
             }
             if (gardener.getIsKey()){
                 game.world().getGrid().remove(game.getDoor_pos());
                 game.world().getGrid().set(game.getDoor_pos(), new OpenDoor(game.getDoor_pos()));
+            }
+            if (game.comparePos()){
+                gameLoop.stop();
+                showMessage("CA MARCHE !", Color.RED);
             }
 
         }

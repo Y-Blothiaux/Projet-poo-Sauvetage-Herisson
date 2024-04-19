@@ -17,9 +17,7 @@ public interface WalkVisitor {
     default boolean canWalkOn(Door door) {
         return false;
     }
-    default boolean canWalkOn(OpenDoor door) {
-        return true;
-    }
+    default boolean canWalkOn(OpenDoor door) {return true;}
 
     // TODO
 }
