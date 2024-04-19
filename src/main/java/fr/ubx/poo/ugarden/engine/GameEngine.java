@@ -213,8 +213,10 @@
                 game.world().getGrid().remove(game.getDoor_pos());
                 game.world().getGrid().set(game.getDoor_pos(), new OpenDoor(game.getDoor_pos()));
             }
-            if (game.comparePos()){
-                game.requestSwitchLevel(2);
+            if(game.world().currentLevel() == 1){
+                if (game.comparePos()){
+                    game.requestSwitchLevel(2);
+                }
             }
 
         }
