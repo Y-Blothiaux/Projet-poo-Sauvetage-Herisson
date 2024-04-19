@@ -174,4 +174,8 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
         return IsKey;
     }
 
+    public void loseInsecticide() {
+        insecticideNumb--;
+    }
+
 }

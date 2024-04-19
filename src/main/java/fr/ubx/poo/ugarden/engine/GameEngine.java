@@ -8,6 +8,7 @@
     import fr.ubx.poo.ugarden.game.Game;
     import fr.ubx.poo.ugarden.go.decor.OpenDoor;
     import fr.ubx.poo.ugarden.go.personage.Gardener;
+    import fr.ubx.poo.ugarden.launcher.GameLauncher;
     import fr.ubx.poo.ugarden.launcher.MapLevel;
     import fr.ubx.poo.ugarden.launcher.MapLevel2;
     import fr.ubx.poo.ugarden.view.*;
@@ -24,6 +25,7 @@
     import javafx.stage.Stage;
 
     import java.util.*;
+    import static fr.ubx.poo.ugarden.view.ImageResource.INSECTICIDE;
 
 
     public final class GameEngine {
@@ -49,6 +51,9 @@
         public void spawning() {
             if (game.isNewhornet()) {
                 sprites.add(new SpriteHornet(this.layer, game.getHornets().get(game.getHornets().size() - 1)));
+
+                ImageResourceFactory factory = ImageResourceFactory.getInstance();
+                sprites.add(new Sprite(this.layer, factory.get(INSECTICIDE), game.getInsecticides().get(game.getInsecticides().size() - 1)));
                 game.setNewhornet(false);
             }
         }
@@ -112,6 +117,13 @@
                         game.getHornets().get(i).update(now);
                     }
 
+                    for (int i = 0; i <= game.getInsecticides().size()-1; i++) {
+                        game.getInsecticides().get(i).updateTimer(now);
+                        if(game.getInsecticides().get(i).getPosition()==gardener.getPosition()){
+                            game.world().getGrid().remove(gardener.getPosition());
+                        }
+                    }
+
                     statusBar.update(game);
                 }
             };
@@ -120,15 +132,15 @@
 
         private void checkLevel() {
             if (game.isSwitchLevelRequested()) {
-                // Find the new level to switch to
-                // clear all sprites
-                // change the current level
-                // Find the position of the door to reach
-                // Set the position of the gardener
-
-                MapLevel mapLevel = new MapLevel2();
-                stage.close();
-                initialize();
+                int level = game.getSwitchLevel();
+                game.clearSwitchLevel();
+                System.out.println(1);
+                gameLoop.stop();
+//                stage.close();
+//                initialize();
+                Game game2 = GameLauncher.getInstance().loadLVL2();
+                GameEngine engine = new GameEngine(game2, stage);
+                engine.start();
             }
         }
 
@@ -136,7 +148,12 @@
             for (int i = 0; i <= game.getHornets().size()-1; i++) {
                 if(game.getHornets().get(i).getPosition().equals(gardener.getPosition())&&!game.getHornets().get(i).isDeleted()){
                     game.getHornets().get(i).remove();
-                    gardener.hurt(20);
+                    if(gardener.getInsecticideNumb()>0){
+                        gardener.loseInsecticide();
+                    }
+                    else {
+                        gardener.hurt(20);
+                    }
                 }
             }
         }
@@ -197,8 +214,7 @@
                 game.world().getGrid().set(game.getDoor_pos(), new OpenDoor(game.getDoor_pos()));
             }
             if (game.comparePos()){
-                gameLoop.stop();
-                showMessage("CA MARCHE !", Color.RED);
+                game.requestSwitchLevel(2);
             }
 
         }

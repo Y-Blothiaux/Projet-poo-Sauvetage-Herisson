@@ -15,6 +15,8 @@ public class Grass extends Ground {
     }
 
     @Override
+    public boolean IamGrass(){ return true; }
+    @Override
     public void takenBy(Gardener gardener) {
         Bonus bonus = getBonus();
         if (bonus != null) {

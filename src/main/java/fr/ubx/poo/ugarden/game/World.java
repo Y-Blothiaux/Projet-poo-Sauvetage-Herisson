@@ -31,4 +31,12 @@ public class World {
         this.grids.put(level, grid);
     }
 
+    public int getWidth(){
+        return getGrid().width();
+    }
+
+    public int getHeight(){
+        return getGrid().height();
+    }
+
 }

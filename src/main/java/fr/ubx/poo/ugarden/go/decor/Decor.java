@@ -21,7 +21,7 @@ public abstract class Decor extends GameObject implements Walkable, Takeable, Fl
         super(position);
         this.bonus = bonus;
     }
-
+    public boolean IamGrass(){ return false; }
     public Bonus getBonus() {
         return bonus;
     }

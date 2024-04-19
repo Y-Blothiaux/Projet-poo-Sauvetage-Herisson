@@ -2,12 +2,16 @@ package fr.ubx.poo.ugarden.game;
 
 import fr.ubx.poo.ugarden.engine.GameEngine;
 import fr.ubx.poo.ugarden.engine.Timer;
+import fr.ubx.poo.ugarden.go.bonus.Insecticide;
+import fr.ubx.poo.ugarden.go.decor.Decor;
+import fr.ubx.poo.ugarden.go.decor.Tree;
+import fr.ubx.poo.ugarden.go.decor.ground.Grass;
 import fr.ubx.poo.ugarden.go.personage.Gardener;
 import fr.ubx.poo.ugarden.go.personage.Hornet;
 
+import java.util.Random;
 import java.util.LinkedList;
 import java.util.List;
-
 
 public class Game {
 
@@ -19,6 +23,7 @@ public class Game {
     private int switchLevel;
     private Timer nest;
     private List<Hornet> Hornets = new LinkedList<>();
+    private List<Insecticide> Insecticides = new LinkedList<>();
     private boolean newhornet;
     private Position NestPos;
 
@@ -34,7 +39,33 @@ public class Game {
         System.out.println("Frelon spawning");
         Hornets.add(new Hornet(this,NestPos));
         newhornet=true;
-    };
+
+        spawnInsecticide();
+    }
+
+    private void spawnInsecticide() {
+        Position pos = RandPos();
+        Insecticide insecticide=new Insecticide(pos,this.world.getGrid().get(pos));
+        this.world.getGrid().get(pos).setBonus(insecticide);
+        Insecticides.add(insecticide);
+    }
+
+    private Position RandPos(){
+        Random rand = new Random();
+        int x = rand.nextInt(this.world.getWidth());
+        int y = rand.nextInt(this.world.getHeight());
+        Position pos = new Position(this.world.currentLevel(),x,y);
+        if(this.world.getGrid().get(pos).IamGrass()&&this.world.getGrid().get(pos).getBonus()==null) {
+            return pos;
+        }
+        else {
+            return RandPos();
+        }
+    }
+
+    public List<Insecticide> getInsecticides() {
+        return Insecticides;
+    }
 
     public boolean isNewhornet() {
         return newhornet;
