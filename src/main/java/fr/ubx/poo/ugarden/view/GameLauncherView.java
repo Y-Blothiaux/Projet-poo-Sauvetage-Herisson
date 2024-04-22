@@ -14,7 +14,7 @@ import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
-import java.io.File;
+import java.io.*;
 
 public class GameLauncherView extends BorderPane {
     private final FileChooser fileChooser = new FileChooser();
@@ -46,8 +46,29 @@ public class GameLauncherView extends BorderPane {
         loadItem.setOnAction(e -> {
             File file = fileChooser.showOpenDialog(stage);
             if (file != null) {
-                // TODO
-                System.err.println("[TODO] Not implemented");
+                try {
+                    FileReader fileReader = new FileReader(file.getAbsolutePath());
+                    BufferedReader reader = new BufferedReader(fileReader);
+
+                    String ligne=reader.readLine();
+                    String[] mots = ligne.split(" ");
+                    String level = reader.readLine();
+
+                    String map = reader.readLine();
+                    String[] grid = map.split(" ");
+
+                    if (mots[2].equals("false")) {
+                        Game game = GameLauncher.getInstance().load(grid[2], 1);
+                        GameEngine engine = new GameEngine(game, stage);
+                        engine.start();
+                    } else {
+                        Game game = GameLauncher.getInstance().loadCompressed(grid[2], 1);
+                        GameEngine engine = new GameEngine(game, stage);
+                        engine.start();
+                    }
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+                }
             }
         });
 

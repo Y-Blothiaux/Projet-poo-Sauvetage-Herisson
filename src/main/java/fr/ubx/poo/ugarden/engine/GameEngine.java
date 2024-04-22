@@ -134,10 +134,8 @@
             if (game.isSwitchLevelRequested()) {
                 int level = game.getSwitchLevel();
                 game.clearSwitchLevel();
-                System.out.println(1);
                 gameLoop.stop();
-//                stage.close();
-//                initialize();
+
                 Game game2 = GameLauncher.getInstance().loadLVL2();
                 GameEngine engine = new GameEngine(game2, stage);
                 engine.start();

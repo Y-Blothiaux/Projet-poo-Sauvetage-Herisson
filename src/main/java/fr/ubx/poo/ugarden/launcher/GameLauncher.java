@@ -1,11 +1,13 @@
 package fr.ubx.poo.ugarden.launcher;
 
 import fr.ubx.poo.ugarden.game.*;
-
+import java.io.*;
 import java.io.File;
+import java.util.Arrays;
 import java.util.Properties;
 
 public class GameLauncher {
+    final char EOL = 'x';
 
     private int levels;
     private MapLevel[] mapLevels;
@@ -37,10 +39,70 @@ public class GameLauncher {
         return new Configuration(gardenerEnergy, energyBoost, hornetMoveFrequency, energyRecoverDuration, diseaseDuration);
     }
 
-    public Game load(File file) {
-        return null;
+    public Game load(String string, int lvl) {
+        System.out.println(string);
+        int largeur = string.indexOf(EOL) ;
+        int hauteur = (string.length()/largeur)+1;
+        System.out.println(hauteur);
+        System.out.println(largeur);
+        MapLevel result = new MapLevel(largeur-1, hauteur);
+        for (int i = 0; i<largeur-1;i++) {
+            for (int j = 0; j<hauteur;j++) {
+                result.set(i,j,MapEntity.fromCode(string.charAt(i*(largeur+1)+j)));
+            }
+        }
+        Properties emptyConfig = new Properties();
+        Position gardenerPosition = result.getGardenerPosition();
+        Position door_pos = result.getDoorPosition();
+        if (gardenerPosition == null)
+            throw new RuntimeException("Gardener not found");
+        Configuration configuration = getConfiguration(emptyConfig);
+        World world = new World(lvl);
+        Game game = new Game(world, configuration, gardenerPosition);
+        game.setDoor_pos(door_pos);
+        Map level = new Level(game, lvl, result);
+        world.put(lvl, level);
+        return game;
     }
 
+    public Game loadCompressed(String string, int lvl) {
+        System.out.println(string);
+        int largeur = string.indexOf(EOL) ;
+        int hauteur = (string.length()/largeur);
+        System.out.println(hauteur);
+        System.out.println(largeur);
+        MapLevel result = new MapLevel(largeur, hauteur);
+        for (int i = 0; i< hauteur;i++) {
+            for (int j = 0; j< largeur;j++) {
+                char current = string.charAt(i*(largeur+1)+j);
+                if (Character.isDigit(current)) {
+                    int count = Character.getNumericValue(current);
+                    char rep = string.charAt(i-1);
+                    for(int k=0;k<count-1;k++){
+                        i++;
+                        if(i==hauteur){i=0; j++;}
+                        result.set(i,j,MapEntity.fromCode(rep));
+                    }
+                }
+                else {
+                        System.out.println(string.charAt(i*(largeur+1)+j));
+                        result.set(i,j,MapEntity.fromCode(current));
+                    }
+                }
+            }
+            Properties emptyConfig = new Properties();
+            Position gardenerPosition = result.getGardenerPosition();
+            Position door_pos = result.getDoorPosition();
+            if (gardenerPosition == null)
+                throw new RuntimeException("Gardener not found");
+            Configuration configuration = getConfiguration(emptyConfig);
+            World world = new World(lvl);
+            Game game = new Game(world, configuration, gardenerPosition);
+            game.setDoor_pos(door_pos);
+            Map level = new Level(game, lvl, result);
+            world.put(lvl, level);
+            return game;
+        }
     public Game load() {
         Properties emptyConfig = new Properties();
         MapLevel mapLevel = new MapLevelDefault();

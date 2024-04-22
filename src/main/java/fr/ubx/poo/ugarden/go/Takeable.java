@@ -10,4 +10,6 @@ import fr.ubx.poo.ugarden.go.personage.Gardener;
 public interface Takeable {
     default void takenBy(Gardener gardener) {
     }
+
+
 }

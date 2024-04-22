@@ -42,56 +42,6 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
         this.insecticideNumb=0;
     }
 
-    @Override
-    public void take(Key key) {
-        this.IsKey = true;
-        System.out.println("I am taking the key, I should do something ...");
-
-    }
-
-    public void take(PoisonedApple poisonedApple) {
-        this.diseaseLevel++;
-        this.gardenerTimer = new Timer(10);
-        this.gardenerTimer.start();
-        System.out.println("I am taking the Bad apple , I should do something ...");
-
-    }
-    public void take(Apple apple) {
-        this.diseaseLevel=1;
-        if (this.energy <= game.configuration().energyBoost()) {
-            this.energy += game.configuration().energyBoost(); //energy boost = 50
-        } else { this.energy = 100; }
-        this.gardenerTimer = null;
-        System.out.println("I am taking the GOOD apple, I should do something ...");
-
-    }
-
-    public void take(Hornet_Nest hornetNest) {
-// TODO
-        System.out.println("I am taking the Hornet nest LOL ;D , I should do something ...");
-
-    }
-
-
-
-    public void take(Hedgehog hedgehog) {
-        this.IsWon=true;
-        System.out.println("I am taking the thing , I won, ggez, nice tuto, nice bots");
-
-    }
-    public void take(Insecticide insecticide) {
-        this.insecticideNumb++;
-        System.out.println("I am taking the thing , I won, ggez, nice tuto, nice bots");
-
-    }
-
-    public void take(Hornet hornet) {
-        this.energy-=20;
-        System.out.println("I am taking the Hornet");
-    }
-    public int getEnergy() {
-        return this.energy;
-    }
 
 
     public void requestMove(Direction direction) {
@@ -106,7 +56,6 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     public final boolean canMove(Direction direction) {
         Position pos = direction.nextPosition(this.getPosition());
         if(game.world().getGrid().get(pos)!=(null)) {
-            System.out.println(new OpenDoor(pos));
             return game.world().getGrid().get(pos).walkableBy(this);
         }
         return false;
@@ -174,8 +123,42 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
         return IsKey;
     }
 
+    public void setEnergy(int energy) {
+        this.energy = energy;
+    }
+
+    public void setDiseaseLevel(int diseaseLevel) {
+        this.diseaseLevel = diseaseLevel;
+    }
+
+    public void setInsecticideNumb(int insecticideNumb) {
+        this.insecticideNumb = insecticideNumb;
+    }
+
+    public void setKey(boolean key) {
+        IsKey = key;
+    }
+
+    public void setGardenerTimer(Timer gardenerTimer) {
+        this.gardenerTimer = gardenerTimer;
+    }
+
+    public void setWon(boolean won) {
+        IsWon = won;
+    }
+
+    public Timer getGardenerTimer() {
+        return gardenerTimer;
+    }
+
+    public int getEnergy() {
+        return energy;
+    }
+
     public void loseInsecticide() {
         insecticideNumb--;
     }
+
+    public Game getGame(){return game;}
 
 }

@@ -11,7 +11,7 @@ public class PoisonedApple extends Bonus {
 
     @Override
     public void takenBy(Gardener gardener) {
-        gardener.take(this);
+        gardener.take(this, gardener);
         this.remove();
     }
 }

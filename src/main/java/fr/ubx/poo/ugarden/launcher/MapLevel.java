@@ -57,4 +57,7 @@ public class MapLevel {
         return doorPosition;
     }
 
+    public MapEntity[][] getGrid() {
+        return grid;
+    }
 }

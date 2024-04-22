@@ -23,7 +23,7 @@ public class Hornet extends GameObject implements FlyVisitor, Movable {
         moov.start();
     }
     public void takenBy(Gardener gardener) {
-        gardener.take(this);
+        gardener.take(this, gardener);
         this.remove();
     }
 
