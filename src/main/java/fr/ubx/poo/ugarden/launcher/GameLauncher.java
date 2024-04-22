@@ -39,7 +39,7 @@ public class GameLauncher {
         return new Configuration(gardenerEnergy, energyBoost, hornetMoveFrequency, energyRecoverDuration, diseaseDuration);
     }
 
-    public Game load(String string, int lvl) {
+    public Game load(String string, int lvl, Game[] gameTab) {
         System.out.println(string);
         int largeur = string.indexOf(EOL) ;
         int hauteur = (string.length()/largeur)+1;
@@ -52,13 +52,15 @@ public class GameLauncher {
             }
         }
         Properties emptyConfig = new Properties();
-        Position gardenerPosition = result.getGardenerPosition();
+        Position gardenerPosition =  new Position(lvl,result.getGardenerPosition().x(), result.getGardenerPosition().y());;
         Position door_pos = result.getDoorPosition();
         if (gardenerPosition == null)
             throw new RuntimeException("Gardener not found");
         Configuration configuration = getConfiguration(emptyConfig);
         World world = new World(lvl);
         Game game = new Game(world, configuration, gardenerPosition);
+        game.world().setCurrentLevel(lvl);
+        game.setGameTab(gameTab);
         game.setDoor_pos(door_pos);
         Map level = new Level(game, lvl, result);
         world.put(lvl, level);

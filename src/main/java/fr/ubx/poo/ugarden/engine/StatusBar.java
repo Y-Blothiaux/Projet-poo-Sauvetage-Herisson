@@ -26,7 +26,7 @@ public class StatusBar {
     private final Text diseaseLevel = new Text();
 
     private final Text insecticideNumber = new Text();
-    private final int gameLevel = 1;
+        private final int gameLevel = 1;
     private final DropShadow ds = new DropShadow();
 
 
@@ -72,6 +72,11 @@ public class StatusBar {
     }
 
     public void update(Game game) {
+        System.out.println(""+game.world().currentLevel());
+        int gameLevel = game.world().currentLevel();
+        level.getChildren().clear();
+        level.getChildren().add(new ImageView(ImageResourceFactory.getInstance().getDigit(gameLevel)));
+
         insecticideNumber.setText(""+game.getGardener().getInsecticideNumb());
         diseaseLevel.setText("x"+game.getGardener().getDiseaseLevel());
         if(game.getGardener().getIsKey()){

@@ -26,6 +26,7 @@ public class Game {
     private List<Insecticide> Insecticides = new LinkedList<>();
     private boolean newhornet;
     private Position NestPos;
+    private Game[] gameTab;
 
     public Game(World world, Configuration configuration, Position gardenerPosition) {
         this.configuration = configuration;
@@ -124,6 +125,14 @@ public class Game {
     public void requestSwitchLevel(int level) {
         this.switchLevel = level;
         switchLevelRequested = true;
+    }
+
+    public void setGameTab(Game[] gameTab) {
+        this.gameTab = gameTab;
+    }
+
+    public Game[] getGameTab() {
+        return gameTab;
     }
 
     public void clearSwitchLevel() {

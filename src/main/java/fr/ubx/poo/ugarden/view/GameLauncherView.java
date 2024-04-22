@@ -53,20 +53,24 @@ public class GameLauncherView extends BorderPane {
                     String ligne=reader.readLine();
                     String[] mots = ligne.split(" ");
                     String level = reader.readLine();
+                    String[] lvl = level.split(" ");
 
-                    String map = reader.readLine();
-                    String[] grid = map.split(" ");
+                    Game[] gameTab = new Game[Integer.parseInt(lvl[2])];
 
-                    if (mots[2].equals("false")) {
-                        Game game = GameLauncher.getInstance().load(grid[2], 1);
-                        GameEngine engine = new GameEngine(game, stage);
-                        engine.start();
-                    } else {
-                        Game game = GameLauncher.getInstance().loadCompressed(grid[2], 1);
-                        GameEngine engine = new GameEngine(game, stage);
-                        engine.start();
+                    for(int i = 0; i<Integer.parseInt(lvl[2]); i++){
+                        String map = reader.readLine();
+                        String[] grid = map.split(" ");
+                        if (mots[2].equals("false")) {
+                            gameTab[i] = GameLauncher.getInstance().load(grid[2], i+1, gameTab);
+                        } else {
+                            gameTab[i] = GameLauncher.getInstance().loadCompressed(grid[2], 1);
+                        }
                     }
-                } catch (IOException ex) {
+
+                    GameEngine engine = new GameEngine(gameTab[0], stage);
+                    engine.start();
+                }
+                catch (IOException ex) {
                     throw new RuntimeException(ex);
                 }
             }

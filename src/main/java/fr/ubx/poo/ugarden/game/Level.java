@@ -48,7 +48,7 @@ public class Level implements Map {
                     case DoorNextClosed:
                         decors.put(position, new Door(position));
                         break;
-                    case DoorNextOpened:
+                    case DoorNextOpened, DoorPrevOpened:
                         decors.put(position, new OpenDoor(position));
                         break;
                     case Hedgehog:{

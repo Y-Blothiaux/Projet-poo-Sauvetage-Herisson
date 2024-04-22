@@ -6,6 +6,7 @@
 
     import fr.ubx.poo.ugarden.game.Direction;
     import fr.ubx.poo.ugarden.game.Game;
+    import fr.ubx.poo.ugarden.game.Position;
     import fr.ubx.poo.ugarden.go.decor.OpenDoor;
     import fr.ubx.poo.ugarden.go.personage.Gardener;
     import fr.ubx.poo.ugarden.launcher.GameLauncher;
@@ -135,9 +136,7 @@
                 int level = game.getSwitchLevel();
                 game.clearSwitchLevel();
                 gameLoop.stop();
-
-                Game game2 = GameLauncher.getInstance().loadLVL2();
-                GameEngine engine = new GameEngine(game2, stage);
+                GameEngine engine = new GameEngine(game.getGameTab()[game.world().currentLevel()], stage);
                 engine.start();
             }
         }
@@ -195,7 +194,7 @@
 
         private void update(long now) {
             game.world().getGrid().values().forEach(decor -> decor.update(now));
-
+            System.out.println(gardener.getPosition());
             gardener.update(now);
             game.updateNest(now);
 
@@ -214,6 +213,7 @@
             if(game.world().currentLevel() == 1){
                 if (game.comparePos()){
                     game.requestSwitchLevel(2);
+
                 }
             }
 
