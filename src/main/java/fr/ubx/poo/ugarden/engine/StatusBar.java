@@ -72,7 +72,6 @@ public class StatusBar {
     }
 
     public void update(Game game) {
-        System.out.println(""+game.world().currentLevel());
         int gameLevel = game.world().currentLevel();
         level.getChildren().clear();
         level.getChildren().add(new ImageView(ImageResourceFactory.getInstance().getDigit(gameLevel)));

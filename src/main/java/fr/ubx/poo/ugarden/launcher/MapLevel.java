@@ -50,7 +50,7 @@ public class MapLevel {
     public Position getDoorPosition() {
         for (int i = 0; i < width; i++)
             for (int j = 0; j < height; j++)
-                if (grid[j][i] == DoorNextClosed || grid[j][i] == DoorNextOpened) {
+                if (grid[j][i] == DoorNextClosed || grid[j][i] == DoorNextOpened || grid[j][i] == DoorPrevOpened) {
                     // Door can be only on level 1
                     doorPosition = new Position(1, i, j);
                 }

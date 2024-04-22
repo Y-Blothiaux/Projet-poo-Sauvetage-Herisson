@@ -63,7 +63,7 @@ public class GameLauncherView extends BorderPane {
                         if (mots[2].equals("false")) {
                             gameTab[i] = GameLauncher.getInstance().load(grid[2], i+1, gameTab);
                         } else {
-                            gameTab[i] = GameLauncher.getInstance().loadCompressed(grid[2], 1);
+                            gameTab[i] = GameLauncher.getInstance().loadCompressed(grid[2], i+1, gameTab);
                         }
                     }
 

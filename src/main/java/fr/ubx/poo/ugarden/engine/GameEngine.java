@@ -10,8 +10,8 @@
     import fr.ubx.poo.ugarden.go.decor.OpenDoor;
     import fr.ubx.poo.ugarden.go.personage.Gardener;
     import fr.ubx.poo.ugarden.launcher.GameLauncher;
+    import fr.ubx.poo.ugarden.launcher.MapEntity;
     import fr.ubx.poo.ugarden.launcher.MapLevel;
-    import fr.ubx.poo.ugarden.launcher.MapLevel2;
     import fr.ubx.poo.ugarden.view.*;
     import javafx.animation.AnimationTimer;
     import javafx.application.Platform;
@@ -194,7 +194,6 @@
 
         private void update(long now) {
             game.world().getGrid().values().forEach(decor -> decor.update(now));
-            System.out.println(gardener.getPosition());
             gardener.update(now);
             game.updateNest(now);
 
