@@ -15,7 +15,7 @@ public interface TakeVisitor {
 
     default void take(PoisonedApple poisonedApple, Gardener gardener) {
         gardener.setDiseaseLevel(gardener.getDiseaseLevel()+1);
-        gardener.setGardenerTimer(new Timer(10));
+        gardener.setGardenerTimer();
         gardener.getGardenerTimer().start();
         System.out.println("I'm eating the Bad apple, I'm getting sick");
 
@@ -40,6 +40,11 @@ public interface TakeVisitor {
         gardener.setInsecticideNumb(gardener.getInsecticideNumb()+1);
         System.out.println("I'm taking this bottle of insecticide, I'm protected !");
 
+    }
+
+    default void take(Insecticide insecticide, Hornet hornet) {
+        System.out.println("An hornet committed suicide");
+        hornet.remove();
     }
 
     default void take(Hornet hornet, Gardener gardener) {

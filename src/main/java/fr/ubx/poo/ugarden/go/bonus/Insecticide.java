@@ -4,6 +4,7 @@ import fr.ubx.poo.ugarden.engine.Timer;
 import fr.ubx.poo.ugarden.game.Position;
 import fr.ubx.poo.ugarden.go.decor.Decor;
 import fr.ubx.poo.ugarden.go.personage.Gardener;
+import fr.ubx.poo.ugarden.go.personage.Hornet;
 
 public class Insecticide extends Bonus{
     private final Timer timer;
@@ -23,6 +24,13 @@ public class Insecticide extends Bonus{
     @Override
     public void takenBy(Gardener gardener) {
         gardener.take(this, gardener);
+        System.out.println("1");
+        this.remove();
+    }
+
+
+    public void takenBy(Hornet hornet) {
+        hornet.take(this, hornet);
         this.remove();
     }
 }

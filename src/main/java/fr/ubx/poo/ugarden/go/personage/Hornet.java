@@ -7,8 +7,10 @@ import fr.ubx.poo.ugarden.game.Position;
 import fr.ubx.poo.ugarden.go.FlyVisitor;
 import fr.ubx.poo.ugarden.go.GameObject;
 import fr.ubx.poo.ugarden.go.Movable;
+import fr.ubx.poo.ugarden.go.TakeVisitor;
+import fr.ubx.poo.ugarden.go.decor.Decor;
 
-public class Hornet extends GameObject implements FlyVisitor, Movable {
+public class Hornet extends GameObject implements  FlyVisitor, TakeVisitor, Movable {
     private Direction direction;
     private Timer moov;
     private boolean moveRequested = false;
@@ -36,7 +38,10 @@ public class Hornet extends GameObject implements FlyVisitor, Movable {
     @Override
     public void doMove(Direction direction) {
         Position nextPos = direction.nextPosition(getPosition());
+        Decor next = game.world().getGrid().get(nextPos);
         setPosition(nextPos);
+        if (next != null){
+            next.takenBy(this);}
     }
 
     public void RandomDirection(){

@@ -56,7 +56,7 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
 
     @Override
     public void doMove(Direction direction) {
-        this.regen = new Timer(1);
+        this.regen = new Timer(game.configuration().energyRecoverDuration());
         this.regen.start();
         Position nextPos = direction.nextPosition(getPosition());
         Decor next = game.world().getGrid().get(nextPos);
@@ -87,7 +87,7 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
             regen.update(now);
             if(regen.isntRunning()){
                 regen.start();
-                if(this.energy<100) {
+                if(this.energy<game.configuration().gardenerEnergy()) {
                     this.energy++;
                 }
             }
@@ -132,6 +132,9 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
         IsKey = key;
     }
 
+    public void setGardenerTimer() {
+        this.gardenerTimer = new Timer(game.configuration().diseaseDuration());
+    }
     public void setGardenerTimer(Timer gardenerTimer) {
         this.gardenerTimer = gardenerTimer;
     }
