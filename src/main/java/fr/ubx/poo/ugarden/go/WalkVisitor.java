@@ -19,5 +19,4 @@ public interface WalkVisitor {
     }
     default boolean canWalkOn(OpenDoor door) {return true;}
 
-    // TODO
 }

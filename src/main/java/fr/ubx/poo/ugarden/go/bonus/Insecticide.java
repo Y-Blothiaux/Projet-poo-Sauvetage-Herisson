@@ -6,7 +6,7 @@ import fr.ubx.poo.ugarden.go.decor.Decor;
 import fr.ubx.poo.ugarden.go.personage.Gardener;
 
 public class Insecticide extends Bonus{
-    private Timer timer;
+    private final Timer timer;
     public Insecticide(Position position, Decor decor) {
         super(position, decor);
         this.timer=new Timer(10);
@@ -15,7 +15,7 @@ public class Insecticide extends Bonus{
 
     public void updateTimer(long now){
         timer.update(now);
-        if(!timer.isRunning()){
+        if(timer.isntRunning()){
             this.remove();
         }
     }

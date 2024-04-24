@@ -6,12 +6,8 @@
 
     import fr.ubx.poo.ugarden.game.Direction;
     import fr.ubx.poo.ugarden.game.Game;
-    import fr.ubx.poo.ugarden.game.Position;
     import fr.ubx.poo.ugarden.go.decor.OpenDoor;
     import fr.ubx.poo.ugarden.go.personage.Gardener;
-    import fr.ubx.poo.ugarden.launcher.GameLauncher;
-    import fr.ubx.poo.ugarden.launcher.MapEntity;
-    import fr.ubx.poo.ugarden.launcher.MapLevel;
     import fr.ubx.poo.ugarden.view.*;
     import javafx.animation.AnimationTimer;
     import javafx.application.Platform;
@@ -34,7 +30,7 @@
         private static AnimationTimer gameLoop;
         private final Game game;
         private final Gardener gardener;
-        private List<Sprite> sprites = new LinkedList<>();
+        private final List<Sprite> sprites = new LinkedList<>();
         private final Set<Sprite> cleanUpSprites = new HashSet<>();
         private final Stage stage;
         private final Pane layer = new Pane();
@@ -133,7 +129,6 @@
 
         private void checkLevel() {
             if (game.isSwitchLevelRequested()) {
-                int level = game.getSwitchLevel();
                 game.clearSwitchLevel();
                 gameLoop.stop();
                 GameEngine engine = new GameEngine(game.getGameTab()[game.world().currentLevel()], stage);
@@ -203,7 +198,7 @@
             }
             if (gardener.isWon()) {
                 gameLoop.stop();
-                showMessage("Gagné !", Color.RED);
+                showMessage("Gagné !", Color.GREEN);
             }
             if (gardener.getIsKey()){
                 game.world().getGrid().remove(game.getDoor_pos());

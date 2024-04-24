@@ -7,31 +7,24 @@ package fr.ubx.poo.ugarden.go.personage;
 import fr.ubx.poo.ugarden.engine.Timer;
 import fr.ubx.poo.ugarden.game.Direction;
 import fr.ubx.poo.ugarden.game.Game;
-import fr.ubx.poo.ugarden.game.Level;
 import fr.ubx.poo.ugarden.game.Position;
 import fr.ubx.poo.ugarden.go.GameObject;
 import fr.ubx.poo.ugarden.go.Movable;
 import fr.ubx.poo.ugarden.go.TakeVisitor;
 import fr.ubx.poo.ugarden.go.WalkVisitor;
-import fr.ubx.poo.ugarden.go.bonus.*;
 import fr.ubx.poo.ugarden.go.decor.Decor;
-import fr.ubx.poo.ugarden.go.decor.OpenDoor;
-import fr.ubx.poo.ugarden.go.decor.ground.Grass;
-import fr.ubx.poo.ugarden.launcher.MapEntity;
-import fr.ubx.poo.ugarden.launcher.MapLevel;
 
 public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVisitor {
 
     private int energy;
     private Direction direction;
     private boolean moveRequested = false;
-    private int diseaseLevel; //rajouté
-    private int insecticideNumb; //rajouté
-    private boolean IsKey; // rajouté
-    private Timer gardenerTimer; //rajouté
+    private int diseaseLevel;
+    private int insecticideNumb;
+    private boolean IsKey;
+    private Timer gardenerTimer;
     private boolean IsWon=false;
-
-    private Timer regen; //rajouté
+    private Timer regen;
 
     public Gardener(Game game, Position position) {
 
@@ -85,14 +78,14 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
         }
         if(gardenerTimer != null){
             gardenerTimer.update(now);
-            if(!gardenerTimer.isRunning()){
+            if(gardenerTimer.isntRunning()){
                 gardenerTimer=null;
                 diseaseLevel=1;
             }
         }
         if(regen != null){
             regen.update(now);
-            if(!regen.isRunning()){
+            if(regen.isntRunning()){
                 regen.start();
                 if(this.energy<100) {
                     this.energy++;

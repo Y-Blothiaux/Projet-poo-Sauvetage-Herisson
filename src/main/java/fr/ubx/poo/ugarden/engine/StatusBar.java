@@ -5,7 +5,6 @@
 package fr.ubx.poo.ugarden.engine;
 
 import fr.ubx.poo.ugarden.game.Game;
-import fr.ubx.poo.ugarden.go.personage.Gardener;
 import fr.ubx.poo.ugarden.view.ImageResource;
 import fr.ubx.poo.ugarden.view.ImageResourceFactory;
 import javafx.scene.Group;
@@ -26,7 +25,7 @@ public class StatusBar {
     private final Text diseaseLevel = new Text();
 
     private final Text insecticideNumber = new Text();
-        private final int gameLevel = 1;
+    private final int gameLevel = 1;
     private final DropShadow ds = new DropShadow();
 
 

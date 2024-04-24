@@ -1,11 +1,7 @@
 package fr.ubx.poo.ugarden.game;
 
-import fr.ubx.poo.ugarden.engine.GameEngine;
 import fr.ubx.poo.ugarden.engine.Timer;
 import fr.ubx.poo.ugarden.go.bonus.Insecticide;
-import fr.ubx.poo.ugarden.go.decor.Decor;
-import fr.ubx.poo.ugarden.go.decor.Tree;
-import fr.ubx.poo.ugarden.go.decor.ground.Grass;
 import fr.ubx.poo.ugarden.go.personage.Gardener;
 import fr.ubx.poo.ugarden.go.personage.Hornet;
 
@@ -22,8 +18,8 @@ public class Game {
     private boolean switchLevelRequested = false;
     private int switchLevel;
     private Timer nest;
-    private List<Hornet> Hornets = new LinkedList<>();
-    private List<Insecticide> Insecticides = new LinkedList<>();
+    private final List<Hornet> Hornets = new LinkedList<>();
+    private final List<Insecticide> Insecticides = new LinkedList<>();
     private boolean newhornet;
     private Position NestPos;
     private Game[] gameTab;
@@ -36,8 +32,8 @@ public class Game {
         this.nest.start();
     }
 
-    public void spawnFrelon(){
-        System.out.println("Frelon spawning");
+    public void spawnHornet(){
+        System.out.println("Hornet spawning");
         Hornets.add(new Hornet(this,NestPos));
         newhornet=true;
 
@@ -86,10 +82,10 @@ public class Game {
 
     public void updateNest(long now){
         nest.update(now);
-        if(!nest.isRunning()){
+        if(nest.isntRunning()){
             nest=new Timer(10);
             nest.start();
-            spawnFrelon();
+            spawnHornet();
         }
 
     }
@@ -116,10 +112,6 @@ public class Game {
 
     public boolean isSwitchLevelRequested() {
         return switchLevelRequested;
-    }
-
-    public int getSwitchLevel() {
-        return switchLevel;
     }
 
     public void requestSwitchLevel(int level) {

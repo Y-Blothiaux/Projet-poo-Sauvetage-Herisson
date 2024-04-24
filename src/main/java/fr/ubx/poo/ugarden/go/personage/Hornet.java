@@ -5,11 +5,8 @@ import fr.ubx.poo.ugarden.game.Direction;
 import fr.ubx.poo.ugarden.game.Game;
 import fr.ubx.poo.ugarden.game.Position;
 import fr.ubx.poo.ugarden.go.FlyVisitor;
-import fr.ubx.poo.ugarden.go.Flyable;
 import fr.ubx.poo.ugarden.go.GameObject;
 import fr.ubx.poo.ugarden.go.Movable;
-import fr.ubx.poo.ugarden.go.decor.Decor;
-import fr.ubx.poo.ugarden.go.personage.Gardener;
 
 public class Hornet extends GameObject implements FlyVisitor, Movable {
     private Direction direction;
@@ -43,7 +40,7 @@ public class Hornet extends GameObject implements FlyVisitor, Movable {
     }
 
     public void RandomDirection(){
-        this.direction=direction.random();
+        this.direction= Direction.random();
         if (!canMove(direction)) {
             RandomDirection();
         }
@@ -55,7 +52,7 @@ public class Hornet extends GameObject implements FlyVisitor, Movable {
             doMove(direction);
             moveRequested=false;
         }
-        if(!moov.isRunning()){
+        if(moov.isntRunning()){
             moov=new Timer(1);
             moov.start();
             moveRequested=true;

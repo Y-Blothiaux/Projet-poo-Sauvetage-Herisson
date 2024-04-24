@@ -42,8 +42,8 @@ public class Timer {
     }
 
     // Check if the timer is still running
-    public boolean isRunning() {
-        return running || requested;
+    public boolean isntRunning() {
+        return !running && !requested;
     }
 
 }

@@ -1,11 +1,6 @@
 package fr.ubx.poo.ugarden.launcher;
 
-import com.sun.javafx.sg.prism.NGArc;
 import fr.ubx.poo.ugarden.game.*;
-import javafx.geometry.Pos;
-
-import java.io.*;
-import java.io.File;
 import java.util.Arrays;
 import java.util.Properties;
 
@@ -25,6 +20,7 @@ public class GameLauncher {
     private int integerProperty(Properties properties, String name, int defaultValue) {
         return Integer.parseInt(properties.getProperty(name, Integer.toString(defaultValue)));
     }
+
 
     private boolean booleanProperty(Properties properties, String name, boolean defaultValue) {
         return Boolean.parseBoolean(properties.getProperty(name, Boolean.toString(defaultValue)));
@@ -49,7 +45,6 @@ public class GameLauncher {
         for (int i = 0; i<largeur-1;i++) {
             for (int j = 0; j<hauteur;j++) {
                 result.set(i,j,MapEntity.fromCode(string.charAt(i*(largeur+1)+j)));
-                System.out.println(Arrays.deepToString(result.getGrid()));
             }
         }
         Properties emptyConfig = new Properties();
@@ -60,8 +55,6 @@ public class GameLauncher {
             gardenerPosition =  new Position(lvl,result.getDoorPosition().x(),result.getDoorPosition().y()) ;
         }
         Position door_pos = result.getDoorPosition();
-        if (gardenerPosition == null)
-            throw new RuntimeException("Gardener not found");
         Configuration configuration = getConfiguration(emptyConfig);
         World world = new World(lvl);
         Game game = new Game(world, configuration, gardenerPosition);
@@ -74,9 +67,6 @@ public class GameLauncher {
     }
 
     public Game loadCompressed(String string, int lvl, Game[] gameTab) {
-        int largeur = string.indexOf(EOL);
-        int hauteur = (string.length() / largeur) + 1;
-        MapLevel result = new MapLevel(largeur - 1, hauteur);
         StringBuilder decompressedString = new StringBuilder();
         int i = 0;
         while (i < string.length()) {

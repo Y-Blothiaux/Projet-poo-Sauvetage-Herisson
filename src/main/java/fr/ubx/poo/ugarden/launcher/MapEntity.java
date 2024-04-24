@@ -35,10 +35,6 @@ public enum MapEntity {
         throw new MapException("Invalid character " + c);
     }
 
-    public char getCode() {
-        return this.code;
-    }
-
     @Override
     public String toString() {
         return Character.toString(code);
