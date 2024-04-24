@@ -47,11 +47,13 @@
 
         public void spawning() {
             if (game.isNewhornet()) {
-                sprites.add(new SpriteHornet(this.layer, game.getHornets().get(game.getHornets().size() - 1)));
+                for(int i=0; i<game.getNestPos().size(); i++) {
+                    sprites.add(new SpriteHornet(this.layer, game.getHornets().get(game.getHornets().size() - (i+1))));
 
-                ImageResourceFactory factory = ImageResourceFactory.getInstance();
-                sprites.add(new Sprite(this.layer, factory.get(INSECTICIDE), game.getInsecticides().get(game.getInsecticides().size() - 1)));
-                game.setNewhornet(false);
+                    ImageResourceFactory factory = ImageResourceFactory.getInstance();
+                    sprites.add(new Sprite(this.layer, factory.get(INSECTICIDE), game.getInsecticides().get(game.getInsecticides().size() - (i+1))));
+                    game.setNewhornet(false);
+                }
             }
         }
 

@@ -4,6 +4,7 @@ import fr.ubx.poo.ugarden.engine.Timer;
 import fr.ubx.poo.ugarden.go.bonus.Insecticide;
 import fr.ubx.poo.ugarden.go.personage.Gardener;
 import fr.ubx.poo.ugarden.go.personage.Hornet;
+import javafx.geometry.Pos;
 
 import java.util.Random;
 import java.util.LinkedList;
@@ -21,23 +22,26 @@ public class Game {
     private final List<Hornet> Hornets = new LinkedList<>();
     private final List<Insecticide> Insecticides = new LinkedList<>();
     private boolean newhornet;
-    private Position NestPos;
+    private List<Position> NestPos = new LinkedList<>();
     private Game[] gameTab;
 
     public Game(World world, Configuration configuration, Position gardenerPosition) {
         this.configuration = configuration;
         this.world = world;
         gardener = new Gardener(this, gardenerPosition);
-        this.nest=new Timer(10);
+        this.nest=new Timer(0); // Nous avons decidé que le premier frelon spawn en même de que le joueur, pour éviter 10 de jeu sans frelon.
         this.nest.start();
     }
 
     public void spawnHornet(){
-        System.out.println("Hornet spawning");
-        Hornets.add(new Hornet(this,NestPos));
+        for (int i=0; i<NestPos.size(); i++){
+            Hornets.add(new Hornet(this, NestPos.get(i)));
+            spawnInsecticide();
+        }
         newhornet=true;
 
-        spawnInsecticide();
+
+
     }
 
     private void spawnInsecticide() {
@@ -73,7 +77,7 @@ public class Game {
     }
 
     public void setNestPos(Position nestPos) {
-        NestPos = nestPos;
+        this.NestPos.add(nestPos);
     }
 
     public List<Hornet> getHornets() {
@@ -133,4 +137,7 @@ public class Game {
 
     public boolean comparePos() {return this.world.getGrid().get(gardener.getPosition()).OnDoor();}
 
+    public List<Position> getNestPos() {
+        return NestPos;
+    }
 }
