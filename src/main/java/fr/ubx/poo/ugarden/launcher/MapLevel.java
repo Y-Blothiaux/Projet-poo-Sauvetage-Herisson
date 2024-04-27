@@ -48,6 +48,7 @@ public class MapLevel {
         return gardenerPosition;
     }
     public Position getDoorPosition() {
+        // Cette fonction récupert la postion de la porte dans le level
         for (int i = 0; i < width; i++)
             for (int j = 0; j < height; j++)
                 if (grid[j][i] == DoorNextClosed || grid[j][i] == DoorNextOpened || grid[j][i] == DoorPrevOpened) {
@@ -58,6 +59,7 @@ public class MapLevel {
     }
 
     public MapEntity[][] getGrid() {
+        // Cette fonction renvoie le gride du level
         return grid;
     }
 }

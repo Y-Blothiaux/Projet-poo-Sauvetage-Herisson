@@ -27,7 +27,6 @@ public class GameLauncher {
     }
 
     private Configuration getConfiguration(Properties properties) {
-
         // Load parameters
         int hornetMoveFrequency = integerProperty(properties, "hornetMoveFrequency", 1);
         int gardenerEnergy = integerProperty(properties, "gardenerEnergy", 100);
@@ -39,6 +38,7 @@ public class GameLauncher {
     }
 
     public Game load(String string, int lvl, Game[] gameTab) {
+        // Cette fonction permet de récupérer et générer la game via un string
         int largeur = string.indexOf(EOL) ;
         int hauteur = (string.length()/largeur)+1;
         MapLevel result = new MapLevel(largeur-1, hauteur);
@@ -67,6 +67,7 @@ public class GameLauncher {
     }
 
     public Game loadCompressed(String string, int lvl, Game[] gameTab) {
+        // Cette fonction permet de générer un string à partir d'une version compressée et de l'envoyer dans le load classique et renvoie la game obtenue
         StringBuilder decompressedString = new StringBuilder();
         int i = 0;
         while (i < string.length()) {
@@ -86,6 +87,7 @@ public class GameLauncher {
     }
 
     public Game load() {
+        //Cette fonction permet de générer une game par défault, et tous ses paramètres
         Properties emptyConfig = new Properties();
         MapLevel mapLevel = new MapLevelDefault();
         Position gardenerPosition = mapLevel.getGardenerPosition();

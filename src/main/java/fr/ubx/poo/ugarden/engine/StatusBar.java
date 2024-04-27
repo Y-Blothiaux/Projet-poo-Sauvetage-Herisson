@@ -71,6 +71,7 @@ public class StatusBar {
     }
 
     public void update(Game game) {
+        // La fonction update permet d'actualiser les données du jardinier en temps réel
         int gameLevel = game.world().currentLevel();
         level.getChildren().clear();
         level.getChildren().add(new ImageView(ImageResourceFactory.getInstance().getDigit(gameLevel)));

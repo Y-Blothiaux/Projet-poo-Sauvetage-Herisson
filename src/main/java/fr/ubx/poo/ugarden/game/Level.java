@@ -21,6 +21,7 @@ public class Level implements Map {
     private final java.util.Map<Position, Decor> decors = new HashMap<>();
 
     public Level(Game game, int level, MapLevel entities) {
+        // Ce constructeur permet aux éléments de la game d'être initialisés proprement
         this.level = level;
         this.width = entities.width();
         this.height = entities.height();
@@ -86,35 +87,42 @@ public class Level implements Map {
 
     @Override
     public int width() {
+        // Cette fonction permet de récupérer la largeur du level
         return this.width;
     }
 
     @Override
     public int height() {
+        // Cette fonction permet de récupérer la hauteur du level
         return this.height;
     }
 
     public Decor get(Position position) {
+        // Cette fonction permet de récupérer le décor de sur la position demandée
         return decors.get(position);
     }
 
     @Override
     public void remove(Position position) {
+        // Cette fonction permet de retirer un élément de la position demandée
         decors.remove(position);
     }
 
     public Collection<Decor> values() {
+        // Cette fonction permet de récupérer le tableau qui contient tous les décors dans la game
         return decors.values();
     }
 
 
     @Override
     public boolean inside(Position position) {
-        return true;
+        // Cette fonction permet de savoir si une position est dans la grille du level ou non
+        return position.x()<= this.width && position.y()<=this.height ;
     }
 
     @Override
     public void set(Position position, Decor decor) {
+        // Cette fonction permet de mettre à la position demandée le décor demandé
         if (!inside(position))
             throw new IllegalArgumentException("Illegal Position");
         if (decor != null)

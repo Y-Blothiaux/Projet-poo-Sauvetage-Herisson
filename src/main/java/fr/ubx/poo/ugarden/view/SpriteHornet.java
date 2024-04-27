@@ -18,12 +18,14 @@ public class SpriteHornet extends Sprite {
 
     @Override
     public void updateImage() {
+        // Cette fonction permet de recupere le bon sprite en fonction de l'orientation
         Hornet hornet = (Hornet) getGameObject();
         Image image = getImage(hornet.getDirection());
         setImage(image);
     }
 
     public Image getImage(Direction direction) {
+        // Cette fonction permet de récupére le bon sprite en fonction de l'orientation
         return ImageResourceFactory.getInstance().getHornet(direction);
     }
 }

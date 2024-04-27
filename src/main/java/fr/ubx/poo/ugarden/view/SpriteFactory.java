@@ -22,6 +22,7 @@ import static fr.ubx.poo.ugarden.view.ImageResource.*;
 public final class SpriteFactory {
 
     public static Sprite create(Pane layer, GameObject gameObject) {
+        // Cette fonction permet de créer tous les sprites nécessaires au fonctionnement de la game
         ImageResourceFactory factory = ImageResourceFactory.getInstance();
         if (gameObject instanceof Grass)
             return new Sprite(layer, factory.get(GRASS), gameObject);

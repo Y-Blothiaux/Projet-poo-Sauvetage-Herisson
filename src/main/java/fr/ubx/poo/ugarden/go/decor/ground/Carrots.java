@@ -5,7 +5,7 @@ import fr.ubx.poo.ugarden.go.bonus.Bonus;
 import fr.ubx.poo.ugarden.go.personage.Gardener;
 
 public class Carrots extends Ground {
-    Position position;
+
     public Carrots(Position position) {
         super(position);
     }

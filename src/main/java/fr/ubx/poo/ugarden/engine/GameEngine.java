@@ -46,6 +46,7 @@
         }
 
         public void spawning() {
+            // La fonction spawning permet de gérer les spawns des nouveaux frelons et les insecticides ainsi que de gérer leurs sprites
             if (game.isNewhornet()) {
                 for(int i=0; i<game.getNestPos().size(); i++) {
                     sprites.add(new SpriteHornet(this.layer, game.getHornets().get(game.getHornets().size() - (i+1))));
@@ -59,6 +60,7 @@
 
 
         private void initialize() {
+            // LLa fonction initialise permet d'initialiser la game et ses sprites, la taille de l'écran
             Group root = new Group();
 
             int height = game.world().getGrid().height();
@@ -95,6 +97,7 @@
         }
 
         void buildAndSetGameLoop() {
+            // La buildAndSetGameLoop fait effect de boucle en arrière plan, ce qui permet le bon fonctionnement de la game
             gameLoop = new AnimationTimer() {
                 public void handle(long now) {
                     checkLevel();
@@ -130,6 +133,7 @@
 
 
         private void checkLevel() {
+            //LLa fonction checkLevel permet de vérifier si  l'attribut isSwitchLevelRequested est true, si oui, on change pour le level suivant
             if (game.isSwitchLevelRequested()) {
                 game.clearSwitchLevel();
                 gameLoop.stop();
@@ -139,6 +143,7 @@
         }
 
         private void checkCollision() {
+            //La fonction checkCollision permet de vérifier si le jardinier touche un frelon
             for (int i = 0; i <= game.getHornets().size()-1; i++) {
                 if(game.getHornets().get(i).getPosition().equals(gardener.getPosition())&&!game.getHornets().get(i).isDeleted()){
                     game.getHornets().get(i).remove();
@@ -153,6 +158,7 @@
         }
 
         private void processInput() {
+            // La fonction processInput permet de récupérer les mouvements demandés par le joueur et le retransmettre au jardinier
             if (input.isExit()) {
                 gameLoop.stop();
                 Platform.exit();
@@ -170,6 +176,7 @@
         }
 
         private void showMessage(String msg, Color color) {
+            // La fonction showMessage permet d'afficher un message à la place de la game comme quand on gagne ou perd
             Text waitingForKey = new Text(msg);
             waitingForKey.setTextAlignment(TextAlignment.CENTER);
             waitingForKey.setFont(new Font(60));
@@ -190,6 +197,7 @@
 
 
         private void update(long now) {
+            // La fonction update permet d'effectuer plusieurs tests tout au long de la game pour vérifier plein de paramètres
             game.world().getGrid().values().forEach(decor -> decor.update(now));
             gardener.update(now);
             game.updateNest(now);
@@ -216,6 +224,7 @@
         }
 
         public void cleanupSprites() {
+            // La fonction cleanupSprites permet de supprimer tous les sprites de la game quand on change de level
             sprites.forEach(sprite -> {
                 if (sprite.getGameObject().isDeleted()) {
                     cleanUpSprites.add(sprite);
