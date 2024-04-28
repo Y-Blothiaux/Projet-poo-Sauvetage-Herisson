@@ -41,8 +41,6 @@ public class Game {
         }
         newhornet=true;
 
-
-
     }
 
     private void spawnInsecticide() {

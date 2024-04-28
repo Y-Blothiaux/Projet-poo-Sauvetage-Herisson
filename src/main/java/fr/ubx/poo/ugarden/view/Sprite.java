@@ -27,10 +27,12 @@ public class Sprite {
     }
 
     public GameObject getGameObject() {
+        //Fonction renvoyant l'objet correspondant dans la game
         return gameObject;
     }
 
     public final void setImage(Image image, Effect effect) {
+        //Fonction définissant définitivement image et effect
         if (this.image == null || this.image != image || this.effect != effect) {
             this.image = image;
             this.effect = effect;
@@ -38,17 +40,21 @@ public class Sprite {
     }
 
     public final void setImage(Image image) {
+        //Fonction définissant définitivement image
         setImage(image, null);
     }
 
     public void updateImage() {
+        //Fonction mettant à jour l'image
     }
 
     public Position getPosition() {
+        //Fonction renvoyant la position de l'objet correspondant
         return getGameObject().getPosition();
     }
 
     public final void render() {
+        //Fonction permettant de renouveler l'image d'un objet correspondant
         if (gameObject.isModified()) {
             if (imageView != null) {
                 remove();
@@ -64,6 +70,7 @@ public class Sprite {
     }
 
     public final void remove() {
+        //Fonction permettant de supprimer l'aspect graphique d'un objet
         layer.getChildren().remove(imageView);
         imageView = null;
     }

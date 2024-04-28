@@ -63,6 +63,7 @@ public enum ImageResource {
     }
 
     public String getFileName() {
+        //Fonction renvoyant le nom du fichier
         return fileName;
     }
 

@@ -11,6 +11,7 @@ import fr.ubx.poo.ugarden.game.Position;
  * A GameObject is an entity in the grid, it may know its position
  */
 public abstract class GameObject {
+
     public final Game game;
     private boolean deleted = false;
     private boolean modified = true;
@@ -26,29 +27,37 @@ public abstract class GameObject {
     }
 
     public Position getPosition() {
+        //Fonction renvoyant la position
         return position;
     }
 
     public void setPosition(Position position) {
+        //Fonction définissant la position
         this.position = position;
         setModified(true);
     }
 
     public boolean isModified() {
+        //Fonction renvoyant si l'objet est modifié
         return modified;
     }
 
     public void setModified(boolean modified) {
+        //Fonction définissant si l'objet est modifié
         this.modified = modified;
     }
 
     public boolean isDeleted() {
+        //Fonction renvoyant si l'objet est supprimé
         return deleted;
     }
 
-    public void update(long now) { }
+    public void update(long now) {
+        //Fonction mettant à jour, override par les sous-classes personnages
+    }
 
     public void remove() {
+        //Fonction définissant l'objet comme supprimé
         deleted = true;
     }
 }

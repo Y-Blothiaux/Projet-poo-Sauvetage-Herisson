@@ -47,16 +47,20 @@ public class GameLauncherView extends BorderPane {
             File file = fileChooser.showOpenDialog(stage);
             if (file != null) {
                 try {
+                    //Préparation du fichier pour une lecture ligne par ligne
                     FileReader fileReader = new FileReader(file.getAbsolutePath());
                     BufferedReader reader = new BufferedReader(fileReader);
 
+                    //R2cupération des infos dans les différentes lignes du fichier
                     String ligne=reader.readLine();
                     String[] mots = ligne.split(" ");
                     String level = reader.readLine();
                     String[] lvl = level.split(" ");
 
+                    //Initialisation de notre tableau de game à remplir
                     Game[] gameTab = new Game[Integer.parseInt(lvl[2])];
 
+                    //On remplis notre tableau game par game
                     for(int i = 0; i<Integer.parseInt(lvl[2]); i++){
                         String map = reader.readLine();
                         String[] grid = map.split(" ");
@@ -67,6 +71,7 @@ public class GameLauncherView extends BorderPane {
                         }
                     }
 
+                    //On lance le jeu sur la première game
                     GameEngine engine = new GameEngine(gameTab[0], stage);
                     engine.start();
                 }
@@ -76,6 +81,7 @@ public class GameLauncherView extends BorderPane {
             }
         });
 
+        //Chargement de la game par défaut
         defaultItem.setOnAction(e -> {
             Game game = GameLauncher.getInstance().load();
             GameEngine engine = new GameEngine(game, stage);

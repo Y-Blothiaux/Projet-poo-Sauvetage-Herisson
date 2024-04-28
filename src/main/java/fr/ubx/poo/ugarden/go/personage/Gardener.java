@@ -14,6 +14,7 @@ import fr.ubx.poo.ugarden.go.TakeVisitor;
 import fr.ubx.poo.ugarden.go.WalkVisitor;
 import fr.ubx.poo.ugarden.go.decor.Decor;
 
+//Classe Gardener correspondant au jardinier
 public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVisitor {
 
     private int energy;
@@ -27,7 +28,6 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     private Timer regen;
 
     public Gardener(Game game, Position position) {
-
         super(game, position);
         this.direction = Direction.DOWN;
         this.energy = game.configuration().gardenerEnergy();
@@ -35,9 +35,8 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
         this.insecticideNumb=0;
     }
 
-
-
     public void requestMove(Direction direction) {
+        //Fonction pour se déplacer
         if (direction != this.direction) {
             this.direction = direction;
             setModified(true);
@@ -47,6 +46,7 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
 
     @Override
     public final boolean canMove(Direction direction) {
+        //Fonction booléenne renvoyant si le jardinier peut marcher sur la case dans la direction donnée
         Position pos = direction.nextPosition(this.getPosition());
         if(game.world().getGrid().get(pos)!=(null)) {
             return game.world().getGrid().get(pos).walkableBy(this);
@@ -56,6 +56,7 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
 
     @Override
     public void doMove(Direction direction) {
+        //Fonction éxécutant l'action de se déplacer avec les modifications nécessaires
         this.regen = new Timer(game.configuration().energyRecoverDuration());
         this.regen.start();
         Position nextPos = direction.nextPosition(getPosition());
@@ -67,10 +68,12 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     }
 
     public boolean isWon() {
+        //Fonction indiquant si la partie est gagnée, getter
         return IsWon;
     }
 
     public void update(long now) {
+        //Fonction mettant à jour les timers nécessaires à la régénération passive
         if (moveRequested) {
             if (canMove(direction)) {
                 doMove(direction);
@@ -97,64 +100,83 @@ public class Gardener extends GameObject implements Movable, TakeVisitor, WalkVi
     }
 
     public void hurt(int damage) {
-        energy-=damage;
+        //Fonction infligeant des dégats d'énergie au jardinier
+        this.energy-=damage;
     }
 
     public Direction getDirection() {
+        //Fonction renvoyant la direction
         return direction;
     }
 
     public int getDiseaseLevel() {
+        //Fonction renvoyant le niveau de maladie
         return diseaseLevel;
     }
 
     public int getInsecticideNumb() {
+        //Fonction renvoyant le nombre de bombe insetcicides possédées par le jardinier
         return insecticideNumb;
     }
 
     public boolean getIsKey() {
+        //Fonction renvoyant le jardinier possède la clé
         return IsKey;
     }
 
     public void setEnergy(int energy) {
+        //Fonction définissant l'énergie du jardinier
         this.energy = energy;
     }
 
     public void setDiseaseLevel(int diseaseLevel) {
+        //Fonction définissant le niveau de maladie du jardinier
         this.diseaseLevel = diseaseLevel;
     }
 
     public void setInsecticideNumb(int insecticideNumb) {
+        //Fonction définissant le nombre de bombes insecticides possédées par le jardinier
         this.insecticideNumb = insecticideNumb;
     }
 
     public void setKey(boolean key) {
-        IsKey = key;
+        //Fonction définissant si le jardinier possède la clé
+        this.IsKey = key;
     }
 
     public void setGardenerTimer() {
+        //Fonction initialisant le timer de maladie du jardinier 
         this.gardenerTimer = new Timer(game.configuration().diseaseDuration());
     }
+
     public void setGardenerTimer(Timer gardenerTimer) {
+        //Fonction définissant le timer de maladie du jardinier
         this.gardenerTimer = gardenerTimer;
     }
 
     public void setWon(boolean won) {
-        IsWon = won;
+        //Fonction définissant si la partie est gagnée
+        this.IsWon = won;
     }
 
     public Timer getGardenerTimer() {
-        return gardenerTimer;
+        //Fonction récupérant le timer de maladie
+        return this.gardenerTimer;
     }
 
     public int getEnergy() {
-        return energy;
+        //Fonction récupérant le niveau d'énergie
+        return this.energy;
     }
 
     public void loseInsecticide() {
-        insecticideNumb--;
+        //Fonction décrémentant de 1 le bombre d'insecticide
+        this.insecticideNumb--;
     }
 
-    public Game getGame(){return game;}
+    public Game getGame(){
+        //Fonction renvoyer la game
+        return this.game;
+    }
 
 }

@@ -9,6 +9,7 @@ import fr.ubx.poo.ugarden.go.GameObject;
 import fr.ubx.poo.ugarden.go.Takeable;
 import fr.ubx.poo.ugarden.go.decor.Decor;
 
+//Classe bonus, sous-classe de GameObject, appliqué à tout les bonus
 public abstract class Bonus extends GameObject implements Takeable {
 
     private final Decor decor;
@@ -20,6 +21,7 @@ public abstract class Bonus extends GameObject implements Takeable {
 
     @Override
     public void remove() {
+        //Fonction remove permetatant de "supprimer" un bonus, neutralisant ses effets et son apparence
         super.remove();
         decor.setBonus(null);
     }

@@ -20,6 +20,7 @@ public class ImageResourceFactory {
     }
 
     private Image loadImage(ImageResource imageResource) {
+        //Fonction chargeant une image
         String fileName = imageResource.getFileName();
         try {
             Image image = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/" + fileName)));
@@ -35,6 +36,7 @@ public class ImageResourceFactory {
     }
 
     public Image get(ImageResource imageResource) {
+        //Focntion récupérant l'image en utilisant loadImage
         Image image = cache.get(imageResource);
         if (image == null) {
             image = loadImage(imageResource);
@@ -44,15 +46,18 @@ public class ImageResourceFactory {
     }
 
     public Image getDigit(int i) {
+        //Renvoi DIGIT_"" en remplaceant "" par i s'il est compris entre 0 et 9
         if (i < 0 || i > 9) throw new IllegalArgumentException("Digit must be in [0-9]");
         return get(ImageResource.valueOf("DIGIT_" + i));
     }
 
     public Image getGardener(Direction direction) {
+        //Concaténation GARDERNER_ et notre direction
         return get(ImageResource.valueOf("GARDENER_" + direction));
     }
 
     public Image getHornet(Direction direction) {
+        //Concaténation HORNET_ et notre direction
         return get(ImageResource.valueOf("HORNET_" + direction));
     }
 

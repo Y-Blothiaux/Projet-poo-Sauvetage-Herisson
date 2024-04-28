@@ -143,7 +143,7 @@
         }
 
         private void checkCollision() {
-            //La fonction checkCollision permet de vérifier si le jardinier touche un frelon
+            // Check a collision between a hornet and the gardener
             for (int i = 0; i <= game.getHornets().size()-1; i++) {
                 if(game.getHornets().get(i).getPosition().equals(gardener.getPosition())&&!game.getHornets().get(i).isDeleted()){
                     game.getHornets().get(i).remove();
