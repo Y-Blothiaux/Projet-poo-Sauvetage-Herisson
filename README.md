@@ -12,7 +12,7 @@ Bienvenue dans le monde fantastique du Sauvetage de Hérisson ! Dans ce jeu capt
 3. Les Objets Bonus : Ils sont dispersés à travers les jardins et octroient des effets bénéfique ou non, la pomme soigne et donne de l'énergie, la pomme pourrie par contre vous rendra malade. Un nouvel insecticide apparaitra pour chaque nouveau frelon sur la grille sur une case sans bonus, chaque insecticide disparait après 10 secondes.
 4. Les Arbres et Bosquets de Fleurs : Ce sont des éléments de décor infranchissables. Seuls les frelons peuvent traverser les bosquets de fleurs mais nul ne peut se déplacer dans les abres.
 5. Les Nids : Chaque nid fait apparaitre un nouveau frelon toutes les 10 secondes. Vous pouvez marcher dessus sans risque.
-6. Le Hérisson: Libère le et gagne la partie !!!
+6. Le Hérisson: Libère le et gagne la partie !!!!
 ---
 #### Énergie et Santé :
 - Votre niveau d'énergie est affiché dans la barre d'état. Déplacez-vous avec prudence pour éviter de perdre trop d'énergie.
